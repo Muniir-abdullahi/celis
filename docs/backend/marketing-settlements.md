@@ -114,12 +114,20 @@ Status lifecycle: prepared → approved → processing → paid. Prepared/approv
 be superseded by a new revision; processing may be superseded only through the
 confirmed no-transfer cancellation action. Paid and superseded history is terminal.
 
-## Server access and permissions
+## Routes and permissions
 
-Authenticated server actions validate input and require the relevant permission
-before financial writes. Trusted queries paginate statement headers and event
-details at 25 rows and scope representative reads to the signed-in internal
-account. Client-facing reports and navigation are delivered separately.
+- /admin/marketing/settlements: staff management, preparation, approval and payout
+  controls. Every financial write requires confirmation and server-side RBAC.
+- /admin/marketing/my-settlements: only the signed-in internal user's linked
+  representative. Inactive representatives retain access. Arbitrary code filters
+  cannot switch this scope. Unlinked staff see no statements.
+
+Both reuse AdminTable, Pagination, KpiCard, Radix dialogs and ConfirmDialog.
+Header and detail lists paginate at 25 rows, with stable ordering. Filters use
+month, status and representative code on the server. CSV export is the current
+authorized statement page; references are escaped against spreadsheet formulas.
+Statement dialogs show paginated original events and confirmed payout evidence.
+The existing parent marketing loading boundary covers these routes.
 
 Permissions are separate and not automatically assigned to operational roles:
 
@@ -131,8 +139,8 @@ Permissions are separate and not automatically assigned to operational roles:
 Grant read plus the relevant action permissions to Operations/Finance. Financial
 actions additionally require an internal or super-admin account. marketing:own
 shows representative statement navigation, but actual read access also checks
-authenticated profile ownership. Commission report totals are labeled before payouts so they do not imply a
-settled earning remains payable.
+authenticated profile ownership. The old commission report now labels net amounts
+as before payouts, so settled earnings are not advertised as still payable.
 
 ## Rollout and verification
 

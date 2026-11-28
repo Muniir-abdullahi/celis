@@ -32,7 +32,7 @@ export async function queryCommissionReport(raw: unknown, actor: { id: string; i
     db.select({ rateBps: settings.rateBps }).from(settings).where(eq(settings.id, 1)).limit(1),
   ]);
   return { query, rows, summary, totalPages: Math.ceil(summary.total / 25), rateBps: config?.rateBps ?? 1500, own, code: representative?.code ?? null,
-    canConfigure: permissions.includes("marketing:configure"), canRecordRefund: permissions.includes("marketing:finance") };
+    canConfigure: permissions.includes("marketing:configure"), canRecordRefund: permissions.includes("marketing:finance"), canReadSettlements: own || permissions.includes("marketing:settlements") };
 }
 
 export async function getCommissionHistory(raw: unknown) {

@@ -10,7 +10,8 @@
   reserves an approved amount before external transfer, and confirmed payment
   records are immutable and deduplicated. Verified no-transfer cancellation
   requires a reason and fresh statement approval.
-- In-app statement/payment notifications and separate Operations/Finance permissions.
+- Staff/own statement reports, paginated event details, current-page CSV export,
+  in-app statement/payment notifications and separate Operations/Finance permissions.
 - Migration 0044 with RLS, reconciliation and immutability triggers. Refunds now
   serialize with settlement operations; later debits carry forward without
   blocking the recording of an already reserved external transfer.

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Coins, Undo2, Wallet } from "lucide-react";
 import { PageHeader } from "~/components/admin/page-header";
 import { AdminTable } from "~/components/admin/admin-table";
@@ -52,7 +53,7 @@ export function CommissionReport({ data }: { data: Data }) {
   return <div className="space-y-6">
     <PageHeader title={data.own ? "My commissions" : "Sales commissions"} description={data.own ? `Representative ${data.code ?? "profile not yet assigned"}` : "Collected listing fees and commission earnings."}
       action={<Button variant="outline" onClick={exportPage} disabled={!data.rows.length}>Export page (CSV)</Button>} />
-    <p className="text-sm text-celis-ink-secondary">Payment cohort in UTC: totals show commission earnings and reversals before settlement payouts.</p>
+    <p className="text-sm text-celis-ink-secondary">Payment cohort in UTC: totals show commission earnings and reversals before settlement payouts. {data.canReadSettlements && <Link className="text-celis-primary underline" href={data.own ? "/admin/marketing/my-settlements" : "/admin/marketing/settlements"}>View statements and confirmed payouts</Link>}</p>
     {data.own && !data.code && <p>Contact Operations to link your staff account to a representative profile.</p>}
     <div className="grid gap-4 sm:grid-cols-3">
       <KpiCard title="Earned" value={formatPrice(Number(data.summary.credited))} icon={Coins} />

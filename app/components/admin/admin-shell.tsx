@@ -100,6 +100,18 @@ const nav = [
     permission: "settings:manage",
   },
   {
+    to: "/admin/marketing/settlements",
+    label: "Commission settlements",
+    icon: Wallet,
+    permission: "marketing:settlements",
+  },
+  {
+    to: "/admin/marketing/my-settlements",
+    label: "My statements",
+    icon: Wallet,
+    permission: "marketing:own",
+  },
+  {
     to: "/admin/marketing/commissions",
     label: "Sales commissions",
     icon: Wallet,

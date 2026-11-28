@@ -34,6 +34,11 @@ same report/table/history UI with separate server scopes. The admin version adds
 confirmed rate/refund dialogs; the representative version can only read its own
 data. Date filters are UTC payment cohorts; CSV export contains the displayed
 page. See [sales commissions](../backend/marketing-commissions.md).
+`/admin/marketing/settlements` and `/admin/marketing/my-settlements` add shared
+statement tables and paginated detail dialogs. Staff confirm preparation,
+independent approval, payout start and confirmed transfer recording. Uncompleted
+payout cancellation requires a no-transfer confirmation and reason. Representative
+views are read-only and ownership-scoped. See [monthly settlements](../backend/marketing-settlements.md).
 
 The staff shell shows signed-in identity in its expanded sidebar and a dropdown
 on mobile/collapsed views. Internal users can be given a full name and managed
