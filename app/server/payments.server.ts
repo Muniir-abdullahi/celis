@@ -6,6 +6,7 @@ import { CelisError } from "~/lib/errors";
 import { getWaafiUserMessage, normalizeWaafiAccountNo } from "~/lib/waafi";
 import { purchaseWithWaafi } from "./waafi.server";
 import { listingPaymentStatus } from "~/lib/listing-payment-result";
+import { snapshotPaidListingCommission } from "./marketing-commission-ledger.server";
 
 export type PaymentPurpose = "listing_fee" | "feature_listing" | "order";
 export type PaymentFlowStatus =
@@ -161,6 +162,7 @@ export async function initiateWalletPayment(
           monetizationStatus: "active",
           updatedAt: new Date(),
         }).where(eq(listings.id, listingId));
+        await snapshotPaidListingCommission(tx, merchantRef);
       }
 
       // Listing activity log: every listing-fee / feature-fee attempt outcome.

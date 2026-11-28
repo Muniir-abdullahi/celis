@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { AdminTable } from "~/components/admin/admin-table";
 import { PageHeader } from "~/components/admin/page-header";
 import { ConfirmDialog } from "~/components/admin/confirm-dialog";
@@ -34,7 +35,7 @@ export function MarketingContent({ data }: { data: Data }) {
   return <div className="space-y-8">
     <PageHeader title="Marketed by" description="Manage sales representatives and customer attribution."
       action={data.canManage && <Button onClick={() => { setError(""); setEmail(""); setCreating(true); }}>Add representative</Button>} />
-    <p className="text-sm text-celis-ink-secondary">Representative codes identify who acquired a customer. Commission calculations and monthly payouts will be available in a later release.</p>
+    <p className="text-sm text-celis-ink-secondary">Representative codes identify who acquired a customer. {data.canReadCommissions && <><Link className="text-celis-primary underline" href="/admin/marketing/commissions">View commission earnings</Link>. </>}Monthly settlement and payouts are a later phase.</p>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     <section className="space-y-4" aria-labelledby="representatives-heading">
       <h2 id="representatives-heading" className="text-lg font-semibold">Sales representatives</h2>
@@ -53,7 +54,7 @@ export function MarketingContent({ data }: { data: Data }) {
         { key: "status", header: "Status", cell: (row) => <ListingStatusBadge status={row.isActive ? "active" : "inactive"} /> },
         ...(data.canManage ? [{ key: "actions", header: "Actions", cell: (row: Data["representatives"][number]) => <Button variant="outline" size="sm" disabled={busy} onClick={() => confirm({
           title: row.isActive ? "Deactivate representative?" : "Activate representative?",
-          description: row.isActive ? `${row.code} will no longer accept new customer registrations. Existing attribution is retained.` : `${row.code} will accept new customer registrations.`,
+          description: row.isActive ? `${row.code} will stop accepting registrations and earning new commission. Snapshots awaiting listing approval will be cancelled. Existing attribution and earlier earnings are retained.` : `${row.code} will accept registrations and qualify for future earnings. Cancelled commission snapshots will stay cancelled.`,
           run: () => changeRepresentativeStatus({ id: row.id, isActive: !row.isActive }),
         })}>{row.isActive ? "Deactivate" : "Activate"}</Button> }] : []),
       ]} />

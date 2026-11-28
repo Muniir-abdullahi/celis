@@ -58,10 +58,10 @@ test("lowering the first tier's minimum (admin setting) prices $1–$9.99 as Bas
 test("server charging paths refuse unpriced prices; previews stay neutral", () => {
   const config = readFileSync("app/server/config.server.ts", "utf8");
   const preview = readFileSync("app/server/config.functions.ts", "utf8");
-  const approval = readFileSync("app/server/listings.server.ts", "utf8");
+  const approval = readFileSync("app/server/listing-approval.server.ts", "utf8");
   assert.match(config, /if \(!pricing\.priced\) \{[\s\S]*?"PRICE_OUTSIDE_TIERS"/);
   assert.match(preview, /computeListingPricing\(data\.price, data\.categoryId\)/);
-  assert.match(approval, /computeListingPricing\(listing\.price, listing\.categoryId\)/);
+  assert.match(approval, /computeListingPricing\(source\.price, source\.categoryId\)/);
   // Create, edit and both payment entry points go through the seller pricing
   // helper, which uses the strict version for fee-paying sellers.
   for (const file of [

@@ -21,3 +21,4 @@ export * from "./saved-listings";
 export * from "./password-resets";
 export * from "./auth-message-deliveries";
 export * from "./marketing";
+export * from "./marketing-commissions";

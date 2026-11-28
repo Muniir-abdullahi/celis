@@ -1,5 +1,25 @@
 # Changelog
 
+## [v10.0.0] - 2026-11-28
+
+### Added
+
+- Marketed By phase two: frozen 15% initial commission snapshots on confirmed
+  listing payments, earned atomically with listing approval, and prospective rate
+  configuration with audited confirmation and stale-edit protection.
+- Append-only earnings/refund ledger, bounded cumulative partial reversals,
+  duplicate protection, database immutability checks and deactivation cancellation.
+- Paginated admin/own commission reports, UTC payment cohort filters, event
+  history and authorized current-page CSV export with separate Finance permissions.
+- Migrations 0042–0043, focused accounting tests and disposable Postgres tests
+  covering races, rollback, immutable history and representative privacy. Monthly
+  settlement approval and payouts remain the next phase.
+
+### Fixed
+
+- Widen wallet payment status to preserve pending_reconciliation outcomes; the
+  existing value exceeds the former varchar(20) column.
+
 ## [v9.0.0] - 2026-11-28
 
 ### Added

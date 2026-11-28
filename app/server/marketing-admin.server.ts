@@ -4,6 +4,7 @@ import { auditLogs, customerAttributions, profiles, roles, salesRepresentatives 
 import { AdminInputError } from "~/lib/admin-mutation";
 import { attributionCorrectionSchema, createRepresentativeSchema, marketingQuerySchema, representativeStatusSchema } from "~/lib/marketing";
 import { getUserPermissions, requirePermission } from "./auth.server";
+import { cancelUnapprovedRepresentativeCommissions } from "./marketing-commission-ledger.server";
 
 const pageSize = 25;
 const search = (value: string) => `%${value.replace(/[\\%_]/g, "\\$&")}%`;
@@ -31,7 +32,7 @@ export async function getMarketingAdminData(raw: unknown) {
     db.select({ total: count() }).from(users).innerJoin(roles, eq(roles.key, users.role)).leftJoin(profiles, eq(profiles.id, users.id)).where(customerFilter),
   ]);
   return { query, representatives, customers, representativePages: Math.ceil(repTotal.total / pageSize), customerPages: Math.ceil(customerTotal.total / pageSize),
-    canManage: permissions.includes("marketing:manage"), canCorrect: permissions.includes("marketing:attribution") };
+    canManage: permissions.includes("marketing:manage"), canCorrect: permissions.includes("marketing:attribution"), canReadCommissions: permissions.includes("marketing:commissions") };
 }
 
 export async function createSalesRepresentative(raw: unknown) {
@@ -59,6 +60,7 @@ export async function setSalesRepresentativeStatus(raw: unknown) {
     const [staff] = await tx.select({ isInternal: users.isInternal, domain: roles.domain }).from(users).innerJoin(roles, eq(roles.key, users.role)).where(eq(users.id, previous.userId)).limit(1);
     if (input.isActive && (!staff?.isInternal || staff.domain !== "internal")) throw new AdminInputError("The representative must have an internal staff account before activation.");
     await tx.update(reps).set({ isActive: input.isActive, updatedAt: new Date() }).where(eq(reps.id, input.id));
+    if (!input.isActive) await cancelUnapprovedRepresentativeCommissions(tx, input.id);
     await tx.insert(auditLogs).values({ actorId: actor.id, action: input.isActive ? "sales_representative_activated" : "sales_representative_deactivated", resourceType: "sales_representative", resourceId: input.id, metadata: { previous: previous.isActive, isActive: input.isActive } });
   });
 }

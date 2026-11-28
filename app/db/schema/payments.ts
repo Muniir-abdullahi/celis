@@ -65,7 +65,7 @@ export const walletPayments = pgTable(
     idempotencyKey: varchar("idempotency_key", { length: 160 }).unique(),
     invoiceId: varchar("invoice_id", { length: 100 }),
     customerPhone: varchar("customer_phone", { length: 15 }),
-    status: varchar("status", { length: 20 }).notNull().default("pending"),
+    status: varchar("status", { length: 32 }).notNull().default("pending"),
     purpose: varchar("purpose", { length: 40 }).notNull().default("listing_fee"),
     providerResponseCode: varchar("provider_response_code", { length: 20 }),
     providerState: varchar("provider_state", { length: 40 }),

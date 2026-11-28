@@ -18,8 +18,11 @@ This is the compact domain guide for Celis. The full product source is `somalia-
 - **Seller:** User who creates listings and may buy seller packages.
 - **Sales representative:** Internal staff member with a unique acquisition code.
 - **Customer attribution:** Customer-to-representative relationship, or explicit
-  organic registration. See [Marketed By](../backend/marketed-by.md). Commission
-  accounting and settlement are subsequent phases.
+  organic registration. See [Marketed By](../backend/marketed-by.md).
+- **Sales commission:** Frozen representative/rate/collected-fee snapshot credited
+  only after payment and listing approval, with append-only refund adjustments.
+  See [commission accounting](../backend/marketing-commissions.md). Monthly
+  settlement approval and payout are subsequent phases.
 - **Buyer:** User browsing listings and initiating orders/payments.
 - **Order:** Transactional record connecting buyer, seller, listing, and payment state.
 - **Payment:** Charge or collection event.

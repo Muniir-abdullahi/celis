@@ -29,6 +29,11 @@ tables, and the design-system pointer.
 attribution using shared tables, dialogs, confirmation and pagination. The web
 signup form supports optional representative-code validation. See
 [Marketed By](../backend/marketed-by.md) for permissions, rollout and phase scope.
+`/admin/marketing/commissions` and `/admin/marketing/my-commissions` reuse the
+same report/table/history UI with separate server scopes. The admin version adds
+confirmed rate/refund dialogs; the representative version can only read its own
+data. Date filters are UTC payment cohorts; CSV export contains the displayed
+page. See [sales commissions](../backend/marketing-commissions.md).
 
 The staff shell shows signed-in identity in its expanded sidebar and a dropdown
 on mobile/collapsed views. Internal users can be given a full name and managed
