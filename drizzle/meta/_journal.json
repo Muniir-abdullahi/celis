@@ -204,6 +204,13 @@
       "when": 1795869012556,
       "tag": "0043_payment_reconciliation_status",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1795871338100,
+      "tag": "0044_marketing_monthly_settlements",
+      "breakpoints": true
     }
   ]
 }

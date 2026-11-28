@@ -29,27 +29,27 @@ before(async () => {
   for (const item of Object.values(snapshot.enums) as { name: string; values: string[] }[]) {
     await sql.unsafe(`CREATE TYPE ${quote(item.name)} AS ENUM (${item.values.map((value) => "'" + value.replaceAll("'", "''") + "'").join(",")})`);
   }
-  for (const name of ["users", "roles", "profiles", "wallet_payments", "listings", "audit_logs", "permissions", "role_permissions"]) {
+  for (const name of ["users", "roles", "profiles", "wallet_payments", "listings", "audit_logs", "permissions", "role_permissions", "notifications"]) {
     const columns = Object.values(snapshot.tables[`public.${name}`].columns) as { name: string; type: string; primaryKey: boolean; notNull: boolean; default?: string | number }[];
     const ddl = columns.map((column) => `${quote(column.name)} ${column.type}${column.default !== undefined ? " DEFAULT " + column.default : ""}${column.notNull ? " NOT NULL" : ""}${column.primaryKey ? " PRIMARY KEY" : ""}`);
     await sql.unsafe(`CREATE TABLE ${quote(name)} (${ddl.join(",")})`);
   }
   await sql.unsafe("CREATE UNIQUE INDEX fixture_roles_key ON roles(key); CREATE UNIQUE INDEX fixture_permissions_key ON permissions(key); CREATE UNIQUE INDEX fixture_role_permission ON role_permissions(role, permission_id)");
-  for (const file of ["drizzle/0041_marketed_by_attribution.sql", "drizzle/0042_marketing_commission_ledger.sql", "drizzle/0043_payment_reconciliation_status.sql"]) {
+  for (const file of ["drizzle/0041_marketed_by_attribution.sql", "drizzle/0042_marketing_commission_ledger.sql", "drizzle/0043_payment_reconciliation_status.sql", "drizzle/0044_marketing_monthly_settlements.sql"]) {
     await sql.begin(async (tx) => { for (const statement of readFileSync(file, "utf8").split("--> statement-breakpoint").filter((part) => part.trim())) await tx.unsafe(statement); });
   }
 });
 beforeEach(async () => {
-  await sql.unsafe("TRUNCATE marketing_commission_events, marketing_commissions, customer_attributions, sales_representatives, wallet_payments, listings, audit_logs, profiles, users CASCADE");
+  await sql.unsafe("TRUNCATE marketing_commission_events, marketing_commissions, customer_attributions, sales_representatives, wallet_payments, listings, audit_logs, profiles, users, notifications CASCADE");
   await sql`UPDATE marketing_commission_settings SET rate_bps=1500, started_at='2020-01-01'`;
   await db.insert(roles).values([{ key: "seller", label: "Seller", domain: "customer" }, { key: "finance", label: "Finance", domain: "internal" }]).onConflictDoNothing();
 });
 after(async () => { await sql.end(); await db.$client.end(); });
 
-async function fixture(amount = 250) {
+async function fixture(amount = 250, code = "REP-ABCDEF123456") {
   const sellerId = crypto.randomUUID(), staffId = crypto.randomUUID(), listingId = crypto.randomUUID(), paymentId = crypto.randomUUID();
   await db.insert(users).values([{ id: sellerId, email: "seller@example.test", role: "seller" }, { id: staffId, email: "staff@example.test", role: "finance", isInternal: true }]);
-  const [rep] = await db.insert(reps).values({ userId: staffId, code: "REP-ABCDEF123456", createdBy: staffId }).returning();
+  const [rep] = await db.insert(reps).values({ userId: staffId, code, createdBy: staffId }).returning();
   await db.insert(attributions).values({ customerId: sellerId, representativeId: rep.id, source: "registration" });
   await db.insert(listings).values({ id: listingId, sellerId, title: "Fixture listing", description: "Test listing", categoryId: crypto.randomUUID(), price: 10000, deliveryMethod: "local_pickup", status: "pending_review" });
   const merchantRef = `fixture-${paymentId}`;
@@ -66,6 +66,7 @@ async function fixture(amount = 250) {
   const refund = (feeCents: number, reference = "provider-123") => db.transaction((tx) => applyCommissionRefund(tx, { paymentId, feeCents, reference, reason: "Provider-confirmed fixture refund", kind: "refund", confirmed: true }, staffId));
   return { sellerId, staffId, listingId, paymentId, representativeId: rep.id, snapshot, approve, refund };
 }
+export { db, sql, fixture };
 
 test("concurrent payment snapshots and approval retries produce one earning", async () => {
   const f = await fixture(100);

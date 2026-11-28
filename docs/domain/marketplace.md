@@ -21,8 +21,11 @@ This is the compact domain guide for Celis. The full product source is `somalia-
   organic registration. See [Marketed By](../backend/marketed-by.md).
 - **Sales commission:** Frozen representative/rate/collected-fee snapshot credited
   only after payment and listing approval, with append-only refund adjustments.
-  See [commission accounting](../backend/marketing-commissions.md). Monthly
-  settlement approval and payout are subsequent phases.
+  See [commission accounting](../backend/marketing-commissions.md).
+- **Commission settlement:** A versioned monthly statement of unallocated earnings
+  and adjustments, with independent approval and a reserved external payout.
+  See [monthly settlements](../backend/marketing-settlements.md). Recording a
+  confirmed payout does not execute a provider transfer.
 - **Buyer:** User browsing listings and initiating orders/payments.
 - **Order:** Transactional record connecting buyer, seller, listing, and payment state.
 - **Payment:** Charge or collection event.

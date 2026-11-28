@@ -1,5 +1,22 @@
 # Changelog
 
+## [v11.0.0] - 2026-11-28
+
+### Added
+
+- Monthly representative statements using the approved Africa/Mogadishu calendar,
+  no minimum payout, independent approval and unpaid/debit carry-forward.
+- Versioned immutable statement items and unique event allocations; payout start
+  reserves an approved amount before external transfer, and confirmed payment
+  records are immutable and deduplicated. Verified no-transfer cancellation
+  requires a reason and fresh statement approval.
+- In-app statement/payment notifications and separate Operations/Finance permissions.
+- Migration 0044 with RLS, reconciliation and immutability triggers. Refunds now
+  serialize with settlement operations; later debits carry forward without
+  blocking the recording of an already reserved external transfer.
+- Unit and disposable Postgres tests cover calendar boundaries, two-person
+  approval, duplicate payouts, races, rollback, carried debt and privacy.
+
 ## [v10.0.0] - 2026-11-28
 
 ### Added

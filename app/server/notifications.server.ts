@@ -3,6 +3,8 @@ import { notifications } from "~/db/schema";
 import { eq, and, desc, count } from "drizzle-orm";
 
 export type NotificationType =
+  | "marketing_statement_ready"
+  | "marketing_payout_recorded"
   | "listing_approved"
   | "listing_rejected"
   | "listing_expiring_soon"

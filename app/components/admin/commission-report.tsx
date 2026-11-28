@@ -52,12 +52,12 @@ export function CommissionReport({ data }: { data: Data }) {
   return <div className="space-y-6">
     <PageHeader title={data.own ? "My commissions" : "Sales commissions"} description={data.own ? `Representative ${data.code ?? "profile not yet assigned"}` : "Collected listing fees and commission earnings."}
       action={<Button variant="outline" onClick={exportPage} disabled={!data.rows.length}>Export page (CSV)</Button>} />
-    <p className="text-sm text-celis-ink-secondary">Payment cohort in UTC: totals show the current earnings and reversals for payments snapshotted in the selected dates. Earnings await monthly settlement; no payouts are recorded here.</p>
+    <p className="text-sm text-celis-ink-secondary">Payment cohort in UTC: totals show commission earnings and reversals before settlement payouts.</p>
     {data.own && !data.code && <p>Contact Operations to link your staff account to a representative profile.</p>}
     <div className="grid gap-4 sm:grid-cols-3">
       <KpiCard title="Earned" value={formatPrice(Number(data.summary.credited))} icon={Coins} />
       <KpiCard title="Reversed" value={formatPrice(Number(data.summary.reversed))} icon={Undo2} />
-      <KpiCard title="Net pending settlement" value={formatPrice(Number(data.summary.credited) - Number(data.summary.reversed))} icon={Wallet} />
+      <KpiCard title="Net commission before payouts" value={formatPrice(Number(data.summary.credited) - Number(data.summary.reversed))} icon={Wallet} />
     </div>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     <form className="flex flex-wrap items-end gap-3" onSubmit={(event) => { event.preventDefault(); if (from > to) { setError("Choose an end date on or after the start date."); return; } go(1, { ...data.query, from, to, code }); }}>
@@ -77,7 +77,7 @@ export function CommissionReport({ data }: { data: Data }) {
       { key: "rep", header: "Representative", cell: (row) => row.code },
       { key: "fee", header: "Collected fee / rate", cell: (row) => `${formatPrice(row.feeCents)} · ${row.rateBps / 100}%` },
       { key: "earned", header: "Earned / reversed", cell: (row) => `${formatPrice(row.creditedCents)} / ${formatPrice(row.reversedCents)}` },
-      { key: "status", header: "Status", cell: (row) => row.status === "earned" ? row.creditedCents > 0 && row.reversedCents === row.creditedCents ? "Fully reversed" : "Earned · pending settlement" : row.status === "cancelled" ? "Cancelled before earning" : "Awaiting listing approval" },
+      { key: "status", header: "Status", cell: (row) => row.status === "earned" ? row.creditedCents > 0 && row.reversedCents === row.creditedCents ? "Fully reversed" : "Earned" : row.status === "cancelled" ? "Cancelled before earning" : "Awaiting listing approval" },
       { key: "actions", header: "Actions", cell: (row) => <div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => loadHistory(row.paymentId)}>History</Button>{data.canRecordRefund && row.refundedFeeCents < row.feeCents && <Button variant="outline" size="sm" onClick={() => { setError(""); setRefund(row); setAmount(""); setReference(""); setReason(""); setKind("refund"); }}>Record refund</Button>}</div> },
     ]} />
     <Pagination page={data.query.page} totalPages={data.totalPages} onPageChange={(page) => go(page)} />

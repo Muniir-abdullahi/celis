@@ -6,7 +6,8 @@ The Operations proposal `CELIS_Marketed_By_Feature_Request.docx` describes
 attribution, commissions, reporting and settlement. Web phase one implements
 representative management and customer attribution. Phase two adds listing-fee
 commission snapshots, earnings, confirmed-refund adjustments and reporting.
-Monthly settlement approvals, payouts and mobile UI are subsequent phases.
+Phase three adds [monthly statements and confirmed payout records](marketing-settlements.md).
+Provider transfers remain external; mobile UI is unchanged.
 
 The user confirmed on 2026-11-28 that representative deactivation stops new
 earnings, including those from existing attributed customers. Historical earnings
@@ -18,9 +19,10 @@ Phase two starts at 15%, with integer half-up rounding per transaction and a
 configurable prospective rate. Actual collected USD listing fees after discounts
 form the base. Current listing payments have no separate tax amount; a future
 tax implementation must separate it before calculating commission. Ongoing
-attribution and successful payment plus listing approval are required. Confirm
-refund handling after settlement, payout method, minimum threshold, month-end
-timezone and approval roles before implementing settlement and payouts.
+attribution and successful payment plus listing approval are required. The user
+approved the month-end timezone, no minimum payout, independent approval and
+externally confirmed payment recording for phase three. Paid refunds carry
+forward as adjustments; see the settlement guide for the reservation workflow.
 Representative codes never grant access to other customers' data.
 
 ## Routes and permissions

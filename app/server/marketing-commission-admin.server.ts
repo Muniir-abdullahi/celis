@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "~/db";
-import { auditLogs, marketingCommissions as commissions, marketingCommissionEvents as events, marketingCommissionSettings as settings } from "~/db/schema";
+import { auditLogs, marketingCommissions as commissions, marketingCommissionEvents as events, marketingCommissionSettings as settings, salesRepresentatives } from "~/db/schema";
 import { AdminInputError } from "~/lib/admin-mutation";
 import { commissionRateSchema, commissionRefundPlan, commissionRefundSchema } from "~/lib/marketing-commissions";
 import { requirePermission } from "./auth.server";
@@ -28,6 +28,10 @@ export async function recordMarketingCommissionRefund(raw: unknown) {
 
 /** Trusted transaction primitive; the public action above enforces Finance RBAC. */
 export async function applyCommissionRefund(tx: CommissionTransaction, input: ReturnType<typeof commissionRefundSchema.parse>, actorId: string) {
+    const [source] = await tx.select({ representativeId: commissions.representativeId }).from(commissions).where(eq(commissions.paymentId, input.paymentId)).limit(1);
+    if (!source) throw new AdminInputError("Commission payment not found.");
+    // Serialize new debit events against statement approval and payout recording.
+    await tx.select({ id: salesRepresentatives.id }).from(salesRepresentatives).where(eq(salesRepresentatives.id, source.representativeId)).for("update");
     const [row] = await tx.select().from(commissions).where(eq(commissions.paymentId, input.paymentId)).for("update");
     if (!row) throw new AdminInputError("Commission payment not found.");
     const eventKey = `refund:${row.paymentId}:${input.reference}`;

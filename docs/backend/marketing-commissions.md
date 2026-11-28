@@ -1,8 +1,9 @@
 # Sales commission ledger
 
 This is web phase two of [Marketed By](marketed-by.md). It adds commission
-accounting and reporting, with no monthly settlement approvals or payout
-execution. The mobile binary and its sign-in UI are unchanged; mobile listing
+accounting and reporting. Phase three adds [monthly statements and confirmed
+payout records](marketing-settlements.md); neither phase executes provider
+transfers. The mobile binary and its sign-in UI are unchanged; mobile listing
 payments already use the shared Next.js payment service and therefore participate
 in commission accounting for customers with recorded attribution.
 
@@ -106,7 +107,8 @@ the refunded fee and audit context. Events and original terms cannot be deleted.
 - Both snapshot and history lists paginate at 25 rows with stable ordering.
   Export page (CSV) exports only the displayed authorized snapshot page, not the
   entire dataset. Earnings, reversals and net pending settlement are separate.
-  Reports do not claim balances have been approved or paid.
+The commission report does not claim balances have been approved or paid;
+use the separate settlement report for those states.
 
 Permissions registered by 0042:
 
@@ -135,7 +137,7 @@ and verify a new attributed $1 payment followed by listing approval yields $0.15
 Unit coverage is in `tests/marketing-commissions.test.ts` and
 `tests/marketing.test.ts`. The existing pricing regression test follows the
 extracted approval module. `tests/integration/marketing-commissions.integration.ts`
-applies the actual 0041–0043 SQL to minimal pre-feature base tables derived from
+now applies the actual 0041–0044 SQL to minimal pre-feature base tables derived from
 the existing snapshot. The base fixture omits unrelated production constraints;
 this proves the new feature's SQL and transactions, not every old migration.
 
@@ -157,5 +159,6 @@ after testing; no production database was changed.
 Three unrelated pre-existing broad-suite failures remain: removed category and
 package route paths and the privacy SQL matcher. ESLint remains unavailable.
 Production provider acceptance and authenticated browser/device review remain
-deployment acceptance gates. Monthly settlement approval, payouts, statements,
-notifications and conversion/performance comparisons belong to the next phase.
+deployment acceptance gates. Phase three now adds monthly statement approval,
+confirmed payout records and in-app notifications; conversion/performance
+comparisons and automated provider transfers remain outside these phases.
