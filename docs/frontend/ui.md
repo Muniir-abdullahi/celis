@@ -25,6 +25,11 @@ tables, and the design-system pointer.
 
 ## Routing & Pages
 
+`/admin/marketing` manages staff-linked representative profiles and customer
+attribution using shared tables, dialogs, confirmation and pagination. The web
+signup form supports optional representative-code validation. See
+[Marketed By](../backend/marketed-by.md) for permissions, rollout and phase scope.
+
 The staff shell shows signed-in identity in its expanded sidebar and a dropdown
 on mobile/collapsed views. Internal users can be given a full name and managed
 department; see [Staff identity](../backend/staff-identity.md).

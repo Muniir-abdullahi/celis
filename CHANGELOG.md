@@ -1,5 +1,18 @@
 # Changelog
 
+## [v9.0.0] - 2026-11-28
+
+### Added
+
+- Marketed By web phase one: staff-linked representative codes, paginated admin
+  management and customer attribution with separate server permissions.
+- Optional signup code validation and immutable original attribution across
+  interrupted signup retries; reasoned administrator corrections are audited.
+- Migration 0041 adds server-only attribution tables, permissions and a sales
+  representative role. Apply before deploying the updated signup flow.
+- Record the approved rule that deactivation stops new earnings. Commission
+  accounting, settlement, payout and mobile UI remain subsequent phases.
+
 ## [v8.0.0] - 2026-11-28
 
 ### Added

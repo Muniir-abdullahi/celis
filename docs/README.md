@@ -15,6 +15,7 @@ Source of truth is code. Product source is `somalia-p2p-marketplace-prd.md`; des
 | `domain/marketplace.md` | Marketplace terms, listings, orders, payments, packages, moderation, RBAC, audit |
 | `backend/architecture.md` | Server functions, Drizzle/Postgres, Supabase storage, validation, errors |
 | `backend/staff-identity.md` | Staff IDs, names, departments, identity display and migration |
+| `backend/marketed-by.md` | Representative codes, web signup attribution, audited corrections and phased rollout |
 | `backend/whatsapp-otp.md` | Signed Supabase hook, encrypted delivery queue, WAHA and Edge Function cutover |
 | `backend/waafi-payments.md` | Encrypted WaafiPay configuration and server-side purchase boundary |
 | `backend/listing-discounts.md` | Seller cancellation, discount assignments, checkout reservations and rollout |

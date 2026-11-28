@@ -5,6 +5,10 @@ Supabase storage, validation, and errors.
 
 ## Server Actions and Route Handlers
 
+Sales representative management, web registration attribution and audited
+corrections are documented in [Marketed By](marketed-by.md). Migration 0041 must
+precede deployment of that signup flow; commission accounting is a later phase.
+
 Supabase phone OTP delivery can use Celis's signed webhook and encrypted outbox;
 see [WhatsApp OTP delivery](whatsapp-otp.md) for migration 0040, workers and cutover.
 

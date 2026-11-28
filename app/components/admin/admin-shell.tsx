@@ -100,6 +100,12 @@ const nav = [
     permission: "settings:manage",
   },
   {
+    to: "/admin/marketing",
+    label: "Marketed by",
+    icon: Users,
+    permission: "marketing:read",
+  },
+  {
     to: "/admin/discount-packages",
     label: "Discount packages",
     icon: Tags,
