@@ -25,6 +25,15 @@ tables, and the design-system pointer.
 
 ## Routing & Pages
 
+The staff navigation highlights only the longest matching destination at a path
+boundary. Marketing child pages do not also highlight Marketed by; ordinary
+package/listing detail pages retain their parent highlight. Desktop and mobile
+navigation share this matcher and expose aria-current on the selected link.
+My commissions and My statements require marketing:own plus a linked
+representative profile, including inactive profiles for historical access.
+An all-permission administrator without that profile does not see the own menus.
+These visibility rules do not replace server permission/ownership checks.
+
 `/admin/marketing` manages staff-linked representative profiles and customer
 attribution using shared tables, dialogs, confirmation and pagination. The web
 signup form supports optional representative-code validation. See

@@ -35,7 +35,7 @@ export function MarketingContent({ data }: { data: Data }) {
   return <div className="space-y-8">
     <PageHeader title="Marketed by" description="Manage sales representatives and customer attribution."
       action={data.canManage && <Button onClick={() => { setError(""); setEmail(""); setCreating(true); }}>Add representative</Button>} />
-    <p className="text-sm text-celis-ink-secondary">Representative codes identify who acquired a customer. {data.canReadCommissions && <><Link className="text-celis-primary underline" href="/admin/marketing/commissions">View commission earnings</Link>. </>}Monthly settlement and payouts are a later phase.</p>
+    <p className="text-sm text-celis-ink-secondary">Representative codes identify who acquired a customer. {data.canReadCommissions && <><Link className="text-celis-primary underline" href="/admin/marketing/commissions">View commission earnings</Link>. </>}Monthly statements and payout records are managed separately.</p>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     <section className="space-y-4" aria-labelledby="representatives-heading">
       <h2 id="representatives-heading" className="text-lg font-semibold">Sales representatives</h2>

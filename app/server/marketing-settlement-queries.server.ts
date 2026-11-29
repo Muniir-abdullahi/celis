@@ -14,6 +14,10 @@ export async function querySettlementReport(raw: unknown, actor: Actor, permissi
   if ((!own && !permissions.includes("marketing:settlements")) || (own && !actor.isInternal)) throw new Error("Forbidden");
   const query = settlementQuerySchema.parse(raw);
   const [rep] = own ? await db.select({ id: reps.id, code: reps.code }).from(reps).where(eq(reps.userId, actor.id)).limit(1) : [];
+  if (own && !rep) return {
+    rows: [], query, totals: { total: 0, prepared: "0", approved: "0", paid: "0" }, totalPages: 0,
+    own, actorId: actor.id, code: null, lastClosedMonth: lastClosedSettlementMonth(), canPrepare: false, canApprove: false, canPay: false,
+  };
   const scope = and(own ? rep ? eq(statements.representativeId, rep.id) : sql`false` : query.code ? eq(reps.code, query.code) : undefined,
     query.month ? eq(statements.month, query.month) : undefined,
     query.status === "all" ? undefined : query.status === "open" ? inArray(statements.status, ["prepared", "approved", "processing"]) : eq(statements.status, query.status));

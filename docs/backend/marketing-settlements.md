@@ -123,6 +123,10 @@ confirmed no-transfer cancellation action. Paid and superseded history is termin
   cannot switch this scope. Unlinked staff see no statements.
 
 Both reuse AdminTable, Pagination, KpiCard, Radix dialogs and ConfirmDialog.
+Unlinked staff visiting My statements directly receive an empty unassigned
+profile state without querying settlement tables. This is not a migration
+fallback for actual representatives: migration 0044 remains required for their
+statement history and for the staff settlement permission/menu.
 Header and detail lists paginate at 25 rows, with stable ordering. Filters use
 month, status and representative code on the server. CSV export is the current
 authorized statement page; references are escaped against spreadsheet formulas.

@@ -1,5 +1,29 @@
 # Changelog
 
+## [v11.1.1] - 2026-11-29
+
+- Highlight only the most-specific staff sidebar destination so marketing child
+  pages do not also activate Marketed by. Preserve parent detail-route selection.
+- Show representative-only menus only for linked staff with marketing:own;
+  return an unassigned empty statement state without querying settlement tables.
+- Correct the obsolete marketing-page copy about settlements being a future phase.
+
+## [v11.1.0] - 2026-11-29
+
+- Add the bearer-verified, read-only mobile representative API for capability,
+  minimal customer records, commissions, event history, statements and payout
+  evidence. All data is ownership-scoped and uncached, with bounded queries and
+  sanitized errors; no mobile financial writes are exposed.
+- Document the inspected mobile auth/navigation flows, API contract and the
+  one-time verified-registration guard required before attribution UI.
+- Add HTTP-boundary and real Postgres projection/ownership regression coverage.
+
+## [v11.0.1] - 2026-11-28
+
+- Document the mobile Marketed By implementation plan, including secure API
+  access, verified-registration attribution, representative reporting, statement
+  notifications and device/release acceptance.
+
 ## [v11.0.0] - 2026-11-28
 
 ### Added

@@ -170,6 +170,15 @@ test("statement queries isolate representative ownership and deny unprivileged a
   await assert.rejects(querySettlementDetails({ id: row.id }, { id: f.sellerId, isInternal: false }, []), /Forbidden/);
 });
 
+test("unlinked staff reports do not query settlement tables", async () => {
+  const f = await ready();
+  await sql.unsafe("ALTER TABLE marketing_settlements RENAME TO fixture_hidden_settlements");
+  try {
+    const data = await querySettlementReport({}, { id: f.approverId, isInternal: true }, [], true);
+    assert.deepEqual(data.rows, []); assert.equal(data.totals.total, 0); assert.equal(data.code, null);
+  } finally { await sql.unsafe("ALTER TABLE fixture_hidden_settlements RENAME TO marketing_settlements"); }
+});
+
 test("settlement tables deny client access and keep RLS even if read grants return", async () => {
   const f = await ready(); await f.prepare();
   for (const role of ["anon", "authenticated"]) for (const table of ["marketing_settlements", "marketing_settlement_items", "marketing_settlement_allocations", "marketing_settlement_payouts"]) {
