@@ -6,6 +6,13 @@ sessions. Its HTTPS Send SMS Hook can now call Celis directly, replacing the
 to call `signInWithOtp`, `updateUser({ phone })` and `verifyOtp`; it never sends
 a custom OTP or holds a WAHA credential.
 
+The server-generated WhatsApp message is:
+
+> Your OTP is {code}. Do not share this OTP with anyone! Celis  team will never ask for any code over the phone or email.
+
+`{code}` is the current Supabase-generated OTP, never a fixed example value.
+Deploy the web backend to activate this template; no mobile rebuild is needed.
+
 ## Endpoints
 
 - `POST /api/auth/send-sms`: Supabase server-to-server webhook. Verifies the raw

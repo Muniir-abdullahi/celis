@@ -95,7 +95,7 @@ export async function sendOtp(config: DeliveryConfig, payload: OtpPayload, fetch
   const phone = payload.user.phone.replace(/^\+/, "");
   const response = await fetcher(`${config.baseUrl}/api/sendText`, {
     method: "POST", headers: { "Content-Type": "application/json", "X-Api-Key": config.apiKey },
-    body: JSON.stringify({ session: config.session, chatId: `${phone}@c.us`, text: `Celis: ${payload.sms.otp}\nKoodhkaaga Celis waa ${payload.sms.otp}.\nHa la wadaagin cidna.` }),
+    body: JSON.stringify({ session: config.session, chatId: `${phone}@c.us`, text: `Your OTP is ${payload.sms.otp}. Do not share this OTP with anyone! Celis  team will never ask for any code over the phone or email.` }),
     signal: AbortSignal.timeout(timeoutMs), redirect: "error",
   });
   if (!response.ok) throw new Error(`provider_http_${response.status}`);

@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.0.1] - 2026-11-29
+
+- Update the WhatsApp OTP message with the requested English security wording,
+  keeping the Supabase-generated code dynamic. Add an exact-template assertion.
+
 ## [v12.0.0] - 2026-11-29
 
 - Add verified, one-time mobile registration attribution and migration 0045 with

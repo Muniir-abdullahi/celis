@@ -93,7 +93,8 @@ test("provider call uses configured session, normalized chat ID and no redirects
     called = true; assert.equal(input, "https://waha.example.test/api/sendText");
     assert.equal(new Headers(init?.headers).get("X-Api-Key"), "private-test-key");
     const body = JSON.parse(String(init?.body)); assert.equal(body.session, "defualt"); assert.equal(body.chatId, "252610000000@c.us");
-    assert.match(body.text, /123456/); assert.equal(init?.redirect, "error"); assert.ok(init?.signal);
+    assert.equal(body.text, `Your OTP is ${payload.sms.otp}. Do not share this OTP with anyone! Celis  team will never ask for any code over the phone or email.`);
+    assert.equal(init?.redirect, "error"); assert.ok(init?.signal);
     return new Response("{}", { status: 200 });
   }); assert.equal(called, true);
 });
