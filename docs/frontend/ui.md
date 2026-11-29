@@ -25,6 +25,30 @@ tables, and the design-system pointer.
 
 ## Routing & Pages
 
+The staff navigation highlights only the longest matching destination at a path
+boundary. Marketing child pages do not also highlight Marketed by; ordinary
+package/listing detail pages retain their parent highlight. Desktop and mobile
+navigation share this matcher and expose aria-current on the selected link.
+My commissions and My statements require marketing:own plus a linked
+representative profile, including inactive profiles for historical access.
+An all-permission administrator without that profile does not see the own menus.
+These visibility rules do not replace server permission/ownership checks.
+
+`/admin/marketing` manages staff-linked representative profiles and customer
+attribution using shared tables, dialogs, confirmation and pagination. The web
+signup form supports optional representative-code validation. See
+[Marketed By](../backend/marketed-by.md) for permissions, rollout and phase scope.
+`/admin/marketing/commissions` and `/admin/marketing/my-commissions` reuse the
+same report/table/history UI with separate server scopes. The admin version adds
+confirmed rate/refund dialogs; the representative version can only read its own
+data. Date filters are UTC payment cohorts; CSV export contains the displayed
+page. See [sales commissions](../backend/marketing-commissions.md).
+`/admin/marketing/settlements` and `/admin/marketing/my-settlements` add shared
+statement tables and paginated detail dialogs. Staff confirm preparation,
+independent approval, payout start and confirmed transfer recording. Uncompleted
+payout cancellation requires a no-transfer confirmation and reason. Representative
+views are read-only and ownership-scoped. See [monthly settlements](../backend/marketing-settlements.md).
+
 The staff shell shows signed-in identity in its expanded sidebar and a dropdown
 on mobile/collapsed views. Internal users can be given a full name and managed
 department; see [Staff identity](../backend/staff-identity.md).

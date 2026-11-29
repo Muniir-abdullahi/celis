@@ -5,6 +5,19 @@ Supabase storage, validation, and errors.
 
 ## Server Actions and Route Handlers
 
+Verified mobile signup attribution uses the separate
+[registration endpoint](mobile-registration.md) and migration 0045. Its private
+provisioning marker and Auth creation time guard one-time acquisition decisions.
+
+Sales representative management, web registration attribution and audited
+corrections are documented in [Marketed By](marketed-by.md). Migration 0041 must
+precede deployment of that signup flow. Phase-two
+[commission accounting](marketing-commissions.md) adds frozen payment snapshots,
+approval earnings, confirmed refunds, reports and migrations 0042–0043.
+Phase-three [monthly settlements](marketing-settlements.md) adds event allocations,
+independent approval, payout reservation/confirmation and in-app notifications.
+Apply migration 0044 before deploying its server actions and reports.
+
 Supabase phone OTP delivery can use Celis's signed webhook and encrypted outbox;
 see [WhatsApp OTP delivery](whatsapp-otp.md) for migration 0040, workers and cutover.
 

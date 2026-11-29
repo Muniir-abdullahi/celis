@@ -2,7 +2,7 @@ export type PermissionOption = { key: string; label: string; description: string
 
 const moduleLabels: Record<string, string> = {
   admin: "Admin access", audit: "Audit & compliance", audit_logs: "Audit & compliance",
-  categories: "Categories", listings: "Listings", orders: "Orders", payouts: "Payouts",
+  categories: "Categories", listings: "Listings", orders: "Orders", payouts: "Payouts", marketing: "Sales & attribution",
   reports: "Reports", reviews: "Reviews", seller: "Seller verification", settings: "Settings", users: "Users & staff",
 };
 

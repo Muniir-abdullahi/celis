@@ -17,6 +17,7 @@ import {
 } from "~/components/ui/card";
 import { Combobox } from "~/components/ui/combobox";
 import { CelisLogo } from "~/components/branding/celis-logo";
+import { MarketedByField } from "~/components/auth/marketed-by-field";
 function slugify(name: string) {
   return name
     .toLowerCase()
@@ -29,6 +30,7 @@ export function SignUpForm({ defaultRole }: { defaultRole?: "buyer" | "seller" }
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [representativeCode, setRepresentativeCode] = useState("");
   const [role, setRole] = useState<"buyer" | "seller">(defaultRole ?? "buyer");
   const [sellerType, setSellerType] = useState<"individual" | "shop">("individual");
   const [businessName, setBusinessName] = useState("");
@@ -57,6 +59,7 @@ export function SignUpForm({ defaultRole }: { defaultRole?: "buyer" | "seller" }
           email,
           password,
           displayName,
+          representativeCode,
           role,
           ...(role === "seller" && {
             sellerType,
@@ -189,6 +192,7 @@ export function SignUpForm({ defaultRole }: { defaultRole?: "buyer" | "seller" }
               </div>
             )}
 
+            <MarketedByField value={representativeCode} onChange={setRepresentativeCode} disabled={loading} />
             {error && (
               <p role="alert" className="text-sm text-celis-destructive">{error}</p>
             )}

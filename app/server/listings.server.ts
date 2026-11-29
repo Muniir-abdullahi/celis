@@ -262,61 +262,7 @@ export async function featureListing(
   return updated;
 }
 
-export async function approveListing(id: string, reviewerId: string) {
-  const [listing] = await db
-    .select()
-    .from(listings)
-    .where(eq(listings.id, id))
-    .limit(1);
-
-  if (!listing) {
-    throw new CelisError("Listing not found", "LISTING_NOT_FOUND", 404);
-  }
-
-  // If the listing was already paid, keep the snapshot taken at payment time
-  // so a later config change cannot alter the amount charged or expiry.
-  let expiresAt = listing.expiresAt;
-  if (!expiresAt) {
-    // Expiry only (no charge): tolerate older listings priced outside tiers.
-    const { computeListingPricing } = await import("./config.server");
-    const pricing = await computeListingPricing(listing.price, listing.categoryId);
-    expiresAt = pricing.expiresAt;
-  }
-
-  const [updated] = await db
-    .update(listings)
-    .set({
-      status: "active",
-      reviewedAt: new Date(),
-      reviewedBy: reviewerId,
-      expiresAt,
-      updatedAt: new Date(),
-    })
-    .where(eq(listings.id, id))
-    .returning();
-
-  const title = `"${listing.title}" has been approved and is now visible to buyers.`;
-
-  await createNotification({
-    userId: listing.sellerId,
-    type: "listing_approved",
-    title: "Your listing is live",
-    body: title,
-    link: `/listings/${listing.id}`,
-    metadata: { listingId: listing.id, title: listing.title },
-  });
-
-  await (async () => {
-    const { sendPushToUser } = await import("~/lib/fcm");
-    await sendPushToUser(listing.sellerId, {
-      title: "Listing approved",
-      body: `Your listing "${listing.title}" is now live.`,
-      data: { type: "listing_approved", listing_id: listing.id },
-    });
-  })();
-
-  return updated;
-}
+export { approveListing } from "./listing-approval.server";
 
 export async function rejectListing(
   id: string,

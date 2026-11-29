@@ -1,8 +1,10 @@
 "use server";
 
 import { z } from "zod";
-import { adminMutation } from "~/lib/admin-mutation";
+import { adminMutation, AdminInputError } from "~/lib/admin-mutation";
 import { getSignInErrorMessage } from "~/lib/auth-errors";
+import { optionalRepresentativeCodeSchema } from "~/lib/marketing";
+import { captureRegistrationAttribution, resolveRegistrationRepresentative } from "./marketing-registration.server";
 import {
   getSupabaseServerClient,
   getServiceSupabase,
@@ -42,6 +44,7 @@ const signUpSchema = z.object({
   businessRegistrationNumber: z.string().max(60).optional(),
   businessAddress: z.string().max(500).optional(),
   shopSlug: z.string().max(120).optional(),
+  representativeCode: optionalRepresentativeCodeSchema,
 });
 
 export async function signUp(input: { data: unknown }) {
@@ -53,12 +56,14 @@ export async function signUp(input: { data: unknown }) {
   const data = parsed.data;
   let phase = "create_auth_user";
   try {
+    const representative = await resolveRegistrationRepresentative(data.representativeCode);
     const serviceSupabase = getServiceSupabase();
     const { data: created, error: createError } =
       await serviceSupabase.auth.admin.createUser({
         email: data.email,
         password: data.password,
         email_confirm: true,
+        app_metadata: { celis_registration_source: "web-marketing-v1", celis_representative_id: representative?.id ?? null },
       });
 
     let authUser = created.user;
@@ -105,6 +110,8 @@ export async function signUp(input: { data: unknown }) {
       .where(eq(profiles.id, authUser.id))
       .limit(1);
     await ensureLocalUserRecord(authUser.id, authUser.email, data.role);
+    phase = "record_attribution";
+    await captureRegistrationAttribution(authUser.id, authUser.app_metadata);
 
     // An authenticated retry may be repairing an interrupted first signup.
     // Preserve profile data when this is already a fully provisioned account.
@@ -138,6 +145,7 @@ export async function signUp(input: { data: unknown }) {
 
     return { success: true as const, userId: authUser.id };
   } catch (error) {
+    if (error instanceof AdminInputError) return { success: false as const, error: error.message };
     const providerError = error as { code?: unknown; name?: unknown };
     console.error("[signup] account setup failed", {
       phase,

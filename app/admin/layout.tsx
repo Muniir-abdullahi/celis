@@ -4,6 +4,7 @@ import { AdminShell } from "~/components/admin/admin-shell";
 import { getCurrentUser } from "~/server/auth.server";
 import { fetchCurrentUserPermissions } from "~/server/auth.functions";
 import type { ReactNode } from "react";
+import { hasRepresentativeProfile } from "~/server/marketing-navigation.server";
 
 export const metadata: Metadata = {
   title: "Admin | Celis",
@@ -19,5 +20,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   if (!user || !(user.isInternal || permissions.includes("admin:access"))) {
     redirect("/");
   }
-  return <AdminShell permissions={permissions} identity={{ displayName: user.displayName, staffId: user.staffId, department: user.department, role: user.role, isSuperAdmin: user.isSuperAdmin }}>{children}</AdminShell>;
+  const linkedRepresentative = permissions.includes("marketing:own") && user.isInternal ? await hasRepresentativeProfile(user.id) : false;
+  return <AdminShell permissions={permissions} hasRepresentativeProfile={linkedRepresentative} identity={{ displayName: user.displayName, staffId: user.staffId, department: user.department, role: user.role, isSuperAdmin: user.isSuperAdmin }}>{children}</AdminShell>;
 }

@@ -12,6 +12,7 @@ import { Button } from "~/components/ui/button";
 import { Separator } from "~/components/ui/separator";
 import { StaffIdentityPanel } from "./staff-identity-panel";
 import type { StaffIdentity } from "~/lib/staff-identity";
+import { activeAdminDestination, showAdminDestination } from "~/lib/admin-navigation";
 import {
   LayoutDashboard,
   Users,
@@ -35,6 +36,7 @@ interface AdminShellProps {
   identity: StaffIdentity;
   permissions: string[];
   children: ReactNode;
+  hasRepresentativeProfile: boolean;
 }
 
 const nav = [
@@ -100,6 +102,36 @@ const nav = [
     permission: "settings:manage",
   },
   {
+    to: "/admin/marketing/settlements",
+    label: "Commission settlements",
+    icon: Wallet,
+    permission: "marketing:settlements",
+  },
+  {
+    to: "/admin/marketing/my-settlements",
+    label: "My statements",
+    icon: Wallet,
+    permission: "marketing:own",
+  },
+  {
+    to: "/admin/marketing/commissions",
+    label: "Sales commissions",
+    icon: Wallet,
+    permission: "marketing:commissions",
+  },
+  {
+    to: "/admin/marketing/my-commissions",
+    label: "My commissions",
+    icon: Wallet,
+    permission: "marketing:own",
+  },
+  {
+    to: "/admin/marketing",
+    label: "Marketed by",
+    icon: Users,
+    permission: "marketing:read",
+  },
+  {
     to: "/admin/discount-packages",
     label: "Discount packages",
     icon: Tags,
@@ -113,7 +145,7 @@ const nav = [
   },
 ];
 
-export function AdminShell({ permissions, children, identity }: AdminShellProps) {
+export function AdminShell({ permissions, children, identity, hasRepresentativeProfile }: AdminShellProps) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const { logout } = useAuth();
@@ -128,9 +160,8 @@ export function AdminShell({ permissions, children, identity }: AdminShellProps)
     }
   };
 
-  const visibleNav = nav.filter((item) =>
-    permissions.includes(item.permission)
-  );
+  const visibleNav = nav.filter((item) => showAdminDestination(item.to, item.permission, permissions, hasRepresentativeProfile));
+  const activeDestination = activeAdminDestination(pathname, nav.map((item) => item.to));
 
   useEffect(() => {
     const stored = window.localStorage.getItem("celis-admin-sidebar-collapsed");
@@ -193,14 +224,12 @@ export function AdminShell({ permissions, children, identity }: AdminShellProps)
         <div className={collapsed ? "flex justify-center py-2" : "px-1"}><StaffIdentityPanel user={identity} compact={collapsed} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {visibleNav.map((item) => {
-            const active =
-              item.to === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.to);
+            const active = item.to === activeDestination;
             return (
               <Link
                 key={item.to}
                 href={item.to}
+                aria-current={active ? "page" : undefined}
                 title={collapsed ? item.label : undefined}
                 className={cn(
                   "flex items-center rounded-md py-2.5 text-sm font-medium transition-colors",
@@ -280,14 +309,12 @@ export function AdminShell({ permissions, children, identity }: AdminShellProps)
       {/* Mobile nav */}
       <nav className="fixed bottom-0 left-0 right-0 z-30 flex overflow-x-auto border-t border-celis-border bg-celis-surface-base px-2 pb-safe md:hidden">
         {visibleNav.map((item) => {
-          const active =
-            item.to === "/admin"
-              ? pathname === "/admin"
-              : pathname.startsWith(item.to);
+          const active = item.to === activeDestination;
           return (
             <Link
               key={item.to}
               href={item.to}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 "flex min-h-[3.5rem] min-w-[3.5rem] flex-1 flex-col items-center justify-center gap-1 px-1 text-xs font-medium transition-colors",
                 active

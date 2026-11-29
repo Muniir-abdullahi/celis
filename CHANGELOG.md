@@ -1,5 +1,90 @@
 # Changelog
 
+## [v12.0.0] - 2026-11-29
+
+- Add verified, one-time mobile registration attribution and migration 0045 with
+  private provisioning markers, a 24-hour window, no backfill and bounded code
+  checks. Preserve existing/web attribution and audited corrections.
+- Require explicit confirmation, revalidate active representatives and serialize
+  completion with atomic audit writes. Replayed requests return the original result.
+- Share verified mobile bearer authentication and document mobile routing/retries,
+  deployment order and remaining device/dashboard acceptance.
+
+## [v11.1.1] - 2026-11-29
+
+- Highlight only the most-specific staff sidebar destination so marketing child
+  pages do not also activate Marketed by. Preserve parent detail-route selection.
+- Show representative-only menus only for linked staff with marketing:own;
+  return an unassigned empty statement state without querying settlement tables.
+- Correct the obsolete marketing-page copy about settlements being a future phase.
+
+## [v11.1.0] - 2026-11-29
+
+- Add the bearer-verified, read-only mobile representative API for capability,
+  minimal customer records, commissions, event history, statements and payout
+  evidence. All data is ownership-scoped and uncached, with bounded queries and
+  sanitized errors; no mobile financial writes are exposed.
+- Document the inspected mobile auth/navigation flows, API contract and the
+  one-time verified-registration guard required before attribution UI.
+- Add HTTP-boundary and real Postgres projection/ownership regression coverage.
+
+## [v11.0.1] - 2026-11-28
+
+- Document the mobile Marketed By implementation plan, including secure API
+  access, verified-registration attribution, representative reporting, statement
+  notifications and device/release acceptance.
+
+## [v11.0.0] - 2026-11-28
+
+### Added
+
+- Monthly representative statements using the approved Africa/Mogadishu calendar,
+  no minimum payout, independent approval and unpaid/debit carry-forward.
+- Versioned immutable statement items and unique event allocations; payout start
+  reserves an approved amount before external transfer, and confirmed payment
+  records are immutable and deduplicated. Verified no-transfer cancellation
+  requires a reason and fresh statement approval.
+- Staff/own statement reports, paginated event details, current-page CSV export,
+  in-app statement/payment notifications and separate Operations/Finance permissions.
+- Migration 0044 with RLS, reconciliation and immutability triggers. Refunds now
+  serialize with settlement operations; later debits carry forward without
+  blocking the recording of an already reserved external transfer.
+- Unit and disposable Postgres tests cover calendar boundaries, two-person
+  approval, duplicate payouts, races, rollback, carried debt and privacy.
+
+## [v10.0.0] - 2026-11-28
+
+### Added
+
+- Marketed By phase two: frozen 15% initial commission snapshots on confirmed
+  listing payments, earned atomically with listing approval, and prospective rate
+  configuration with audited confirmation and stale-edit protection.
+- Append-only earnings/refund ledger, bounded cumulative partial reversals,
+  duplicate protection, database immutability checks and deactivation cancellation.
+- Paginated admin/own commission reports, UTC payment cohort filters, event
+  history and authorized current-page CSV export with separate Finance permissions.
+- Migrations 0042–0043, focused accounting tests and disposable Postgres tests
+  covering races, rollback, immutable history and representative privacy. Monthly
+  settlement approval and payouts remain the next phase.
+
+### Fixed
+
+- Widen wallet payment status to preserve pending_reconciliation outcomes; the
+  existing value exceeds the former varchar(20) column.
+
+## [v9.0.0] - 2026-11-28
+
+### Added
+
+- Marketed By web phase one: staff-linked representative codes, paginated admin
+  management and customer attribution with separate server permissions.
+- Optional signup code validation and immutable original attribution across
+  interrupted signup retries; reasoned administrator corrections are audited.
+- Migration 0041 adds server-only attribution tables, permissions and a sales
+  representative role. Apply before deploying the updated signup flow.
+- Record the approved rule that deactivation stops new earnings. Commission
+  accounting, settlement, payout and mobile UI remain subsequent phases.
+
 ## [v8.0.0] - 2026-11-28
 
 ### Added
@@ -118,7 +203,7 @@
   server-side pagination. Package names and a "View sellers" button link to
   it from `/admin/packages`.
 - Migration `0037` indexes `seller_subscriptions (package_id, status,
-  expires_at)`.
+expires_at)`.
 
 ## [v4.3.0] - 2026-11-18
 
