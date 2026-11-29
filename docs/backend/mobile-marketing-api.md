@@ -1,6 +1,8 @@
 # Mobile representative API contract
 
-Status: own-read foundation implemented, registration mutations and screens pending.
+Status: own-read foundation implemented. Separate verified registration attribution
+is implemented in [mobile registration](mobile-registration.md); representative
+dashboard/statement screens remain pending.
 Date: 2026-11-29
 
 This extends [Marketed By](marketed-by.md), [commission accounting](marketing-commissions.md)
@@ -14,7 +16,8 @@ must receive those changes before this endpoint can be deployed from main.
 Mobile uses direct Supabase passwordless phone auth for both new and existing
 numbers. startPhoneAuth calls signInWithOtp with shouldCreateUser enabled;
 confirmPhoneAuth verifies the code and resolves the application profile.
-verify-otp currently routes directly to buyer tabs. Google and Apple exchange
+verify-otp now checks the separate [registration completion](mobile-registration.md)
+screen before buyer tabs. Google and Apple exchange
 native credentials for Supabase sessions; adding a phone is a separate flow.
 Existing auth metadata/profile mapping collapses staff roles to buyer/seller.
 It must not be used to authorize representative reads.
@@ -91,14 +94,14 @@ It distinguishes an undeployed endpoint (404) and sanitizes error messages.
 Response-envelope checks do not replace server authorization or device acceptance.
 The adapter is not yet connected to screens or auth navigation.
 
-## Next dependency Verified registration completion
+## Verified registration completion
 
 Do not implement a generic authenticated set-my-representative endpoint. The
 current unified OTP flow can create an Auth account before verification, and
 checking a recent last_sign_in_at or client-side is-new flag cannot distinguish
 an existing organic account from a legitimate new registration.
 
-The proposed next slice is a server-owned, one-time new-registration eligibility
+The separate registration endpoint uses a server-owned, one-time eligibility
 record created during trusted provisioning after rollout. Combine that marker
 with verified Auth identity/birth time, a bounded completion window and existing
 attribution checks. A verified new user can confirm code or organic once; retries
@@ -107,13 +110,14 @@ windows and web-finalized accounts remain unclaimable. Admin corrections continu
 through the existing audited web action. The web signup's app_metadata path must
 keep working and must not be short-circuited by a new provisioning marker.
 
-Implement and test that migration/protocol before adding registration UI. The
-planned entry point is after identity verification, shared by phone and supported
+Migration 0045 and its protocol are implemented with automated coverage. The
+mobile entry point is after identity verification, shared by phone and supported
 social signup, before registration completion. Adding a phone to an existing
 social account is not a new acquisition. Do not put representative decisions in
 user-editable Auth metadata or accept an arbitrary customer UUID. Code validation
-will return only display name/code and needs bounded abuse protection. No code
-lookup or attribution-write mobile endpoint is released in this foundation.
+returns only display name/code with bounded abuse protection. These guard
+requirements are now implemented by the separate registration endpoint and
+migration 0045; this marketing endpoint remains read-only.
 
 ## Verification and rollout
 

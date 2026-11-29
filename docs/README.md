@@ -19,6 +19,7 @@ Source of truth is code. Product source is `somalia-p2p-marketplace-prd.md`; des
 | `backend/marketing-commissions.md` | Sales commission accounting, refunds, own reporting and migrations 0042–0043 |
 | `backend/marketing-settlements.md` | Monthly statements, independent approval, payout reservation/confirmation and migration 0044 |
 | `backend/mobile-marketing-api.md` | Mobile bearer-authenticated own-data API, client contract and verified-signup dependencies |
+| `backend/mobile-registration.md` | One-time verified mobile attribution, migration 0045, confirmation and retry contract |
 | `backend/whatsapp-otp.md` | Signed Supabase hook, encrypted delivery queue, WAHA and Edge Function cutover |
 | `backend/waafi-payments.md` | Encrypted WaafiPay configuration and server-side purchase boundary |
 | `backend/listing-discounts.md` | Seller cancellation, discount assignments, checkout reservations and rollout |

@@ -1,5 +1,15 @@
 # Changelog
 
+## [v12.0.0] - 2026-11-29
+
+- Add verified, one-time mobile registration attribution and migration 0045 with
+  private provisioning markers, a 24-hour window, no backfill and bounded code
+  checks. Preserve existing/web attribution and audited corrections.
+- Require explicit confirmation, revalidate active representatives and serialize
+  completion with atomic audit writes. Replayed requests return the original result.
+- Share verified mobile bearer authentication and document mobile routing/retries,
+  deployment order and remaining device/dashboard acceptance.
+
 ## [v11.1.1] - 2026-11-29
 
 - Highlight only the most-specific staff sidebar destination so marketing child

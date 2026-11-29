@@ -1,20 +1,15 @@
 import { and, count, eq, exists, gt, isNotNull } from "drizzle-orm";
 import { db } from "~/db";
 import { customerAttributions, profiles, roles, salesRepresentatives, users, walletPayments } from "~/db/schema";
-import { getServiceSupabase } from "~/lib/supabase/server";
+import { verifyMobileAccessToken } from "./mobile-auth.server";
 import type { MobileMarketingActor, MobileMarketingQuery } from "~/lib/mobile-marketing-api";
 import { safeSettlementCents } from "~/lib/marketing-settlements";
 import { queryCommissionHistory, queryCommissionReport } from "./marketing-commission-queries.server";
 import { querySettlementDetails, querySettlementReport } from "./marketing-settlement-queries.server";
 
 export async function authenticateMobileMarketing(token: string): Promise<MobileMarketingActor | null> {
-  const { data, error } = await getServiceSupabase().auth.getUser(token);
-  if (error) {
-    if ((error.status ?? 0) >= 500 || error.name === "AuthRetryableFetchError") throw new Error("Authentication service unavailable");
-    return null;
-  }
-  if (!data.user) return null;
-  return resolveMobileMarketingActor(data.user.id);
+  const user = await verifyMobileAccessToken(token);
+  return user ? resolveMobileMarketingActor(user.id) : null;
 }
 
 /** Trusted verified-subject lookup. Never accepts client roles or metadata. */

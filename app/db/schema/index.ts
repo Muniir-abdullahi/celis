@@ -23,3 +23,4 @@ export * from "./auth-message-deliveries";
 export * from "./marketing";
 export * from "./marketing-commissions";
 export * from "./marketing-settlements";
+export * from "./mobile-registration";

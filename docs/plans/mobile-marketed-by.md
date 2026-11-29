@@ -1,13 +1,14 @@
 # Mobile Marketed By implementation plan
 
-Status: In progress — inspection and own-read API/client foundation implemented
+Status: In progress — read API and verified registration attribution implemented
 Date: 2026-11-28
 Updated: 2026-11-29
 
 Progress and the API contract are recorded in
 [Mobile representative API](../backend/mobile-marketing-api.md). The endpoint and
-mobile adapter are read-only. Registration writes, navigation, screens and device
-acceptance remain pending; the work below is not marked complete by this slice.
+mobile marketing adapter remain read-only. The separate registration write API
+and completion screen are implemented; see [registration contract](../backend/mobile-registration.md).
+Representative screens and physical-device acceptance remain pending.
 
 ## Objective and scope
 
@@ -53,11 +54,11 @@ existing mobile patterns. Endpoint paths remain proposals until this inspection.
 
 - [x] Reuse the existing mobile bearer-token verification pattern for Next.js
   Route Handlers; verify tokens server-side rather than trusting decoded claims.
-- [ ] Add bounded representative-code validation returning only code and public
+- [x] Add bounded representative-code validation returning only code and public
   display name. Apply suitable abuse controls without exposing staff details.
-- [ ] Add a verified-registration attribution flow through the trusted backend.
+- [x] Add a verified-registration attribution flow through the trusted backend.
   Code validation alone must not grant permission to claim an account.
-- [ ] Persist the original registration intent so OTP retries and interrupted
+- [x] Persist the original registration intent so OTP retries and interrupted
   profile setup cannot replace it or claim an existing organic account.
 - [x] Add server-paginated own-customer and own-commission reads with only the
   fields needed by the representative screens.
@@ -72,14 +73,14 @@ rules. Do not introduce a second commission calculator or settlement ledger.
 
 ## Phase 3 Add customer registration attribution
 
-- [ ] Add an optional Marketed by field using existing mobile form components.
-- [ ] Validate the entered code and display the representative name for review.
-- [ ] Reject invalid/inactive codes on final submission as well as during lookup.
-- [ ] Support organic registration when no code is supplied.
-- [ ] Preserve intent across OTP verification, resends, navigation and retries.
-- [ ] Preserve existing attribution; only authorized web administrators may make
+- [x] Add an optional Marketed by field using existing mobile form components.
+- [x] Validate the entered code and display the representative name for review.
+- [x] Reject invalid/inactive codes on final submission as well as during lookup.
+- [x] Support organic registration when no code is supplied.
+- [x] Preserve intent across OTP verification, resends, navigation and retries.
+- [x] Preserve existing attribution; only authorized web administrators may make
   reasoned, audited corrections.
-- [ ] Preserve working WhatsApp OTP and supported social sign-in flows. Add
+- [x] Preserve working WhatsApp OTP and supported social sign-in flows. Add
   attribution only at the verified registration stage agreed in phase 1.
 
 Acceptance: a valid new registration is attributed once; organic/existing users

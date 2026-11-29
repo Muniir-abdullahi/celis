@@ -5,6 +5,10 @@ Supabase storage, validation, and errors.
 
 ## Server Actions and Route Handlers
 
+Verified mobile signup attribution uses the separate
+[registration endpoint](mobile-registration.md) and migration 0045. Its private
+provisioning marker and Auth creation time guard one-time acquisition decisions.
+
 Sales representative management, web registration attribution and audited
 corrections are documented in [Marketed By](marketed-by.md). Migration 0041 must
 precede deployment of that signup flow. Phase-two

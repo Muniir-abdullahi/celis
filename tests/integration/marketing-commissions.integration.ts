@@ -35,8 +35,17 @@ before(async () => {
     await sql.unsafe(`CREATE TABLE ${quote(name)} (${ddl.join(",")})`);
   }
   await sql.unsafe("CREATE UNIQUE INDEX fixture_roles_key ON roles(key); CREATE UNIQUE INDEX fixture_permissions_key ON permissions(key); CREATE UNIQUE INDEX fixture_role_permission ON role_permissions(role, permission_id)");
-  for (const file of ["drizzle/0041_marketed_by_attribution.sql", "drizzle/0042_marketing_commission_ledger.sql", "drizzle/0043_payment_reconciliation_status.sql", "drizzle/0044_marketing_monthly_settlements.sql"]) {
+  for (const file of ["drizzle/0041_marketed_by_attribution.sql", "drizzle/0042_marketing_commission_ledger.sql", "drizzle/0043_payment_reconciliation_status.sql", "drizzle/0044_marketing_monthly_settlements.sql", "drizzle/0045_mobile_registration_guard.sql"]) {
+    const legacyId = "00000000-0000-4000-8000-000000000045";
+    if (file.endsWith("0045_mobile_registration_guard.sql")) {
+      await db.insert(roles).values({ key: "seller", label: "Seller", domain: "customer" }).onConflictDoNothing();
+      await db.insert(users).values({ id: legacyId, email: "before-rollout@example.test", role: "seller" });
+    }
     await sql.begin(async (tx) => { for (const statement of readFileSync(file, "utf8").split("--> statement-breakpoint").filter((part) => part.trim())) await tx.unsafe(statement); });
+    if (file.endsWith("0045_mobile_registration_guard.sql")) {
+      const [legacy] = await sql`SELECT count(*)::int AS n FROM mobile_registration_claims WHERE user_id=${legacyId}`;
+      assert.equal(legacy.n, 0, "Migration must not backfill existing users");
+    }
   }
 });
 beforeEach(async () => {
