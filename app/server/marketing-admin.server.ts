@@ -5,6 +5,7 @@ import { AdminInputError } from "~/lib/admin-mutation";
 import { attributionCorrectionSchema, createRepresentativeSchema, marketingQuerySchema, representativeStatusSchema } from "~/lib/marketing";
 import { getUserPermissions, requirePermission } from "./auth.server";
 import { cancelUnapprovedRepresentativeCommissions } from "./marketing-commission-ledger.server";
+import { insertRepresentativeWithCode } from "./marketing-code.server";
 
 const pageSize = 25;
 const search = (value: string) => `%${value.replace(/[\\%_]/g, "\\$&")}%`;
@@ -42,9 +43,8 @@ export async function createSalesRepresentative(raw: unknown) {
     const [staff] = await tx.select({ id: users.id, isInternal: users.isInternal, domain: roles.domain }).from(users)
       .innerJoin(roles, eq(roles.key, users.role)).where(sql`lower(${users.email}) = ${input.email}`).limit(1).for("update", { of: users });
     if (!staff?.isInternal || staff.domain !== "internal") throw new AdminInputError("Select an existing internal staff account. Create the staff account under Users first.");
-    const code = `REP-${crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase()}`;
-    const [created] = await tx.insert(reps).values({ userId: staff.id, code, createdBy: actor.id }).onConflictDoNothing().returning({ id: reps.id, code: reps.code });
-    if (!created) throw new AdminInputError("This staff member already has a representative profile. Search the existing profiles.");
+    const created = await insertRepresentativeWithCode(tx, staff.id, actor.id);
+    const code = created.code;
     await tx.insert(auditLogs).values({ actorId: actor.id, action: "sales_representative_created", resourceType: "sales_representative", resourceId: created.id, metadata: { userId: staff.id, code } });
     return created;
   });

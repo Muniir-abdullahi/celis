@@ -1,5 +1,20 @@
 # Changelog
 
+## [v12.1.0] - 2026-12-01
+
+- Generate shorter representative codes with bounded uniqueness retries and
+  preserve unchanged legacy codes across signup, attribution and reporting.
+- Add confirmed, audited code editing under marketing:manage only when the
+  representative has no attributed customers. Serialize edits and assignments
+  with row locks and retain database uniqueness protection.
+
+## [v12.0.4] - 2026-12-01
+
+- Group permitted marketing destinations into one sidebar entry with section
+  links inside the workspace. Keep representative profile/permission filtering,
+  safe landing destinations and server authorization intact.
+- Shorten representative-page copy and remove duplicate navigation guidance.
+
 ## [v12.0.3] - 2026-12-01
 
 - Record mobile statement/revision pages, confirmed payout history and owned

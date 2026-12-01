@@ -35,7 +35,7 @@ other admin tables.
 
 - `marketing:read`: representative and customer attribution lists.
 - `marketing:manage`: add a representative profile to an existing internal staff
-  account; activate/deactivate codes.
+  account; activate/deactivate codes; edit a code when there are no attributed customers.
 - `marketing:attribution`: correct a customer's representative or make the
   account organic, with a mandatory 10–1000 character reason.
 
@@ -47,10 +47,43 @@ the existing super-admin policy.
 
 Create a staff account under Users first, then enter its email in Add
 representative. Each staff account has at most one representative profile and
-one permanent, generated `REP-` code with 12 hexadecimal characters. Codes cannot
-be edited or profiles deleted through this module. Deactivation retains customer
+one generated `REP-` code with six hexadecimal characters. Existing twelve-character
+codes remain valid. An authorized manager can use Edit code only while the
+representative has no attributed customers; profiles cannot be deleted through
+this module. Deactivation retains customer
 relationships. Names displayed publicly use the existing profile display name;
 set that name appropriately before creating a representative.
+
+### Short codes and edits (2026-12-01)
+
+New codes look like `REP-A108CD` (10 total characters). Generation retries up to
+eight uniqueness conflicts; duplicate staff profiles still fail immediately.
+The existing varchar(16) and unique constraints support both lengths, so no
+database migration or automatic truncation is needed. Used codes stay unchanged.
+
+`changeRepresentativeCode` requires marketing:manage, a strict short code and
+explicit confirmation. Its transaction locks the representative, checks for any
+current customer attribution, checks uniqueness, updates the code and records
+old/new codes in the audit log. Assignment paths acquire the same representative
+lock, serializing first-customer assignment against edits. Unique-constraint
+conflicts are sanitized; audit failure rolls back the update. Representative IDs
+and historical financial records are retained. An edited code stops accepting its
+old text; unchanged legacy codes continue working.
+
+Web signup, corrections, settlement filters and mobile registration accept either
+six or twelve hexadecimal characters after REP-. Update mobile validation before
+issuing short codes to production users with older app binaries. Server lookup,
+active-staff eligibility and rate limits remain required: a code is public
+attribution information, not an authentication credential.
+
+Verification for the short-code change: 17 focused web tests, 20 mobile
+registration/adapter tests and 19 disposable Postgres cases pass (the database
+runner includes 12 existing ledger cases). Both TypeScript checks, the web
+production build and Drizzle metadata check pass. Database cases cover public
+short-code lookup, collision retries, duplicate/racing edits, first-customer
+assignment and audit rollback. The available browser is unauthenticated, so the
+authenticated edit-dialog walkthrough and mobile device acceptance remain open.
+No live data or production schema is modified by this task.
 
 ## Registration and corrections
 

@@ -25,14 +25,19 @@ tables, and the design-system pointer.
 
 ## Routing & Pages
 
-The staff navigation highlights only the longest matching destination at a path
-boundary. Marketing child pages do not also highlight Marketed by; ordinary
-package/listing detail pages retain their parent highlight. Desktop and mobile
-navigation share this matcher and expose aria-current on the selected link.
-My commissions and My statements require marketing:own plus a linked
+The staff sidebar groups permitted marketing pages into one Marketing entry,
+active throughout the marketing workspace. Section links appear inside that
+workspace and use the longest matching path boundary, including detail pages.
+The entry opens Representatives when permitted, otherwise an allowed marketing
+page; it never redirects finance or representative-only staff to a forbidden
+landing page. Ordinary package/listing details retain their parent highlight.
+Desktop and mobile web navigation use the same grouped links and aria-current.
+My commissions and My statements sections require marketing:own plus a linked
 representative profile, including inactive profiles for historical access.
 An all-permission administrator without that profile does not see the own menus.
 These visibility rules do not replace server permission/ownership checks.
+The representative page uses shorter introductory copy; existing paginated
+tables, correction reasons and action confirmation dialogs are retained.
 
 `/admin/marketing` manages staff-linked representative profiles and customer
 attribution using shared tables, dialogs, confirmation and pagination. The web

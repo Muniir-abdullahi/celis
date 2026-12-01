@@ -1,7 +1,10 @@
 import { z } from "zod";
 import { AdminInputError } from "./admin-mutation";
 
-export const representativeCodeSchema = z.string().trim().toUpperCase().regex(/^REP-[A-F0-9]{12}$/, "Enter a valid representative code.");
+export const representativeCodeSchema = z.string().trim().toUpperCase().regex(/^REP-(?:[A-F0-9]{6}|[A-F0-9]{12})$/, "Enter a valid representative code.");
+export const shortRepresentativeCodeSchema = z.string().trim().toUpperCase().regex(/^REP-[A-F0-9]{6}$/, "Use REP- followed by 6 hexadecimal characters.");
+export const representativeCodeChangeSchema = z.object({ id: z.uuid(), code: shortRepresentativeCodeSchema, confirmed: z.literal(true) }).strict();
+export function generateRepresentativeCode() { return `REP-${crypto.randomUUID().replaceAll("-", "").slice(0, 6).toUpperCase()}`; }
 export const optionalRepresentativeCodeSchema = z.union([z.literal(""), representativeCodeSchema]).optional();
 export const createRepresentativeSchema = z.object({ email: z.string().trim().toLowerCase().email().max(255) }).strict();
 export const representativeStatusSchema = z.object({ id: z.uuid(), isActive: z.boolean() }).strict();

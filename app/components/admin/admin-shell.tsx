@@ -12,7 +12,7 @@ import { Button } from "~/components/ui/button";
 import { Separator } from "~/components/ui/separator";
 import { StaffIdentityPanel } from "./staff-identity-panel";
 import type { StaffIdentity } from "~/lib/staff-identity";
-import { activeAdminDestination, showAdminDestination } from "~/lib/admin-navigation";
+import { activeAdminDestination, showAdminDestination, groupMarketingDestinations, isMarketingDestination } from "~/lib/admin-navigation";
 import {
   LayoutDashboard,
   Users,
@@ -160,8 +160,11 @@ export function AdminShell({ permissions, children, identity, hasRepresentativeP
     }
   };
 
-  const visibleNav = nav.filter((item) => showAdminDestination(item.to, item.permission, permissions, hasRepresentativeProfile));
-  const activeDestination = activeAdminDestination(pathname, nav.map((item) => item.to));
+  const permittedNav = nav.filter((item) => showAdminDestination(item.to, item.permission, permissions, hasRepresentativeProfile));
+  const visibleNav = groupMarketingDestinations(permittedNav);
+  const marketingNav = permittedNav.filter((item) => isMarketingDestination(item.to));
+  const activeDestination = activeAdminDestination(pathname, permittedNav.map((item) => item.to));
+  const isActive = (item: typeof visibleNav[number]) => item.group === "marketing" ? isMarketingDestination(pathname) : item.to === activeDestination;
 
   useEffect(() => {
     const stored = window.localStorage.getItem("celis-admin-sidebar-collapsed");
@@ -224,7 +227,7 @@ export function AdminShell({ permissions, children, identity, hasRepresentativeP
         <div className={collapsed ? "flex justify-center py-2" : "px-1"}><StaffIdentityPanel user={identity} compact={collapsed} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {visibleNav.map((item) => {
-            const active = item.to === activeDestination;
+            const active = isActive(item);
             return (
               <Link
                 key={item.to}
@@ -309,7 +312,7 @@ export function AdminShell({ permissions, children, identity, hasRepresentativeP
       {/* Mobile nav */}
       <nav className="fixed bottom-0 left-0 right-0 z-30 flex overflow-x-auto border-t border-celis-border bg-celis-surface-base px-2 pb-safe md:hidden">
         {visibleNav.map((item) => {
-          const active = item.to === activeDestination;
+          const active = isActive(item);
           return (
             <Link
               key={item.to}
@@ -337,6 +340,17 @@ export function AdminShell({ permissions, children, identity, hasRepresentativeP
         )}
       >
         <div className="w-full px-4 py-4 md:px-5 md:py-6 xl:px-6">
+          {isMarketingDestination(pathname) && marketingNav.length > 1 && (
+            <nav aria-label="Marketing sections" className="mb-5 flex flex-wrap gap-2 border-b border-celis-border pb-3">
+              {marketingNav.map((item) => (
+                <Button key={item.to} variant={item.to === activeDestination ? "outline" : "ghost"} size="sm" asChild>
+                  <Link href={item.to} aria-current={item.to === activeDestination ? "page" : undefined}>
+                    {item.to === "/admin/marketing" ? "Representatives" : item.label === "Sales commissions" ? "Commissions" : item.label === "Commission settlements" ? "Settlements" : item.label}
+                  </Link>
+                </Button>
+              ))}
+            </nav>
+          )}
           {children}
         </div>
       </main>

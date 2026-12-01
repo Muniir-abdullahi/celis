@@ -44,7 +44,9 @@ or customer selectors, with strict Zod schemas:
 - `{ action: "complete", representativeCode: "" | valid-code, confirmed: true }`
   returns the completed result. Empty code means organic registration.
 
-Codes are trimmed/uppercased and require REP- plus twelve hexadecimal characters.
+Codes are trimmed/uppercased and accept REP- plus six hexadecimal characters for
+new codes, or twelve for unchanged legacy codes. Mobile updates must ship before
+issuing short codes to users on older binaries.
 Each lookup or coded completion consumes one of twenty persisted attempts per
 eligible account, including invalid/inactive codes. Expected errors return from
 the transaction so the counter commits. At the limit, organic completion remains
@@ -66,8 +68,9 @@ fails closed with a sanitized server error.
 Phone verification and social sign-in with a verified phone enter
 `/(auth)/complete-registration`; missing-phone accounts still enter add-phone
 first. Server state bypasses the optional step for existing/noneligible accounts.
-New customers check a code/public name, then explicitly confirm that representative
-or confirm organic registration. Existing WhatsApp delivery and verification stay
+New customers tap Continue to check a code and confirm the public name in one
+dialog, or explicitly tap Skip to finalize organic registration. Existing
+WhatsApp delivery and verification stay
 with the established Supabase flow.
 
 The device stores only code/confirmation in AsyncStorage under the user UUID.

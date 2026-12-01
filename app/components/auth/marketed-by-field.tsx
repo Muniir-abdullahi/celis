@@ -12,7 +12,7 @@ export function MarketedByField({ value, onChange, disabled }: { value: string; 
   return <div className="space-y-2">
     <Label htmlFor="representative-code">Marketed by <span className="font-normal text-celis-ink-secondary">(optional)</span></Label>
     <div className="flex gap-2">
-      <Input id="representative-code" value={value} maxLength={16} placeholder="REP-XXXXXXXXXXXX" autoCapitalize="characters" disabled={disabled}
+      <Input id="representative-code" value={value} maxLength={16} placeholder="REP-A108CD" autoCapitalize="characters" disabled={disabled}
         aria-describedby="representative-help" onChange={(event) => { request.current++; setBusy(false); setMessage(""); onChange(event.target.value.toUpperCase().trim()); }} />
       <Button type="button" variant="outline" disabled={disabled || busy || !value} onClick={async () => {
         const current = ++request.current; setBusy(true); setMessage("");

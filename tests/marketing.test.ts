@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attributionCorrectionSchema, createRepresentativeSchema, marketingQuerySchema, optionalRepresentativeCodeSchema, recordInitialAttribution, registrationAttributionIntent, representativeCodeSchema, representativeStatusSchema } from "../app/lib/marketing";
+import { attributionCorrectionSchema, createRepresentativeSchema, marketingQuerySchema, optionalRepresentativeCodeSchema, recordInitialAttribution, registrationAttributionIntent, representativeCodeSchema, representativeStatusSchema, generateRepresentativeCode, representativeCodeChangeSchema } from "../app/lib/marketing";
 
 const customerId = crypto.randomUUID();
 const representativeId = crypto.randomUUID();
@@ -18,9 +18,16 @@ function fixture(overrides = {}) {
 
 test("representative codes normalize case and reject malformed or oversized input", () => {
   assert.equal(representativeCodeSchema.parse(" rep-abcdef123456 "), "REP-ABCDEF123456");
+  assert.equal(representativeCodeSchema.parse(" rep-a108cd "), "REP-A108CD");
   for (const code of ["", "REP-123", "REP-ABCDEFGHIJKL", "REP-ABCDEF1234567", "x' OR true --"]) assert.equal(representativeCodeSchema.safeParse(code).success, false);
   assert.equal(optionalRepresentativeCodeSchema.parse(""), "");
   assert.equal(optionalRepresentativeCodeSchema.parse(undefined), undefined);
+});
+
+test("new codes are short and edits require a confirmed short-code request", () => {
+  for (let i = 0; i < 30; i++) assert.match(generateRepresentativeCode(), /^REP-[A-F0-9]{6}$/);
+  assert.equal(representativeCodeChangeSchema.parse({ id: representativeId, code: " rep-a108cd ", confirmed: true }).code, "REP-A108CD");
+  for (const body of [{ id: representativeId, code: "REP-A108CD" }, { id: representativeId, code: "REP-ABCDEF123456", confirmed: true }, { id: representativeId, code: "REP-A108CD", confirmed: true, customers: 0 }]) assert.equal(representativeCodeChangeSchema.safeParse(body).success, false);
 });
 
 test("admin mutations reject privilege fields and require a bounded correction reason", () => {
