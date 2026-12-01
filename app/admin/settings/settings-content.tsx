@@ -23,6 +23,7 @@ import {
 } from "~/components/ui/dialog";
 import { PageHeader } from "~/components/admin/page-header";
 import { WaafiGatewaySettings } from "~/components/admin/waafi-gateway-settings";
+import { OtpMessageSettings } from "~/components/admin/otp-message-settings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { Skeleton } from "~/components/ui/skeleton";
 import {
@@ -37,7 +38,7 @@ import {
   type PricingTier,
 } from "~/lib/pricing";
 
-type SettingsTab = "fees" | "waafi" | "features" | "pricing" | "audit";
+type SettingsTab = "fees" | "waafi" | "whatsapp" | "features" | "pricing" | "audit";
 
 const PLATFORM_CURRENCY = "USD";
 const MAX_COMMISSION_BPS = 5000; // 50%
@@ -176,7 +177,7 @@ export function SettingsContent({ initialConfigs }: { initialConfigs: ConfigItem
   const [confirmFeesOpen, setConfirmFeesOpen] = useState(false);
 
   const loadActiveSection = useCallback(async (tab: SettingsTab) => {
-    if (tab === "waafi") {
+    if (tab === "waafi" || tab === "whatsapp") {
       setConfigs([]);
       setSectionLoading(false);
       setSectionError(null);
@@ -657,6 +658,7 @@ export function SettingsContent({ initialConfigs }: { initialConfigs: ConfigItem
           <TabsList className="w-max min-w-full justify-start">
             <TabsTrigger value="fees">Fees</TabsTrigger>
             <TabsTrigger value="waafi">WaafiPay gateway</TabsTrigger>
+            <TabsTrigger value="whatsapp">WhatsApp</TabsTrigger>
             <TabsTrigger value="features">Features & payments</TabsTrigger>
             <TabsTrigger value="pricing">Listing pricing tiers</TabsTrigger>
             <TabsTrigger value="audit">Audit log</TabsTrigger>
@@ -751,6 +753,8 @@ export function SettingsContent({ initialConfigs }: { initialConfigs: ConfigItem
       <TabsContent value="waafi" className="mt-4">
       <WaafiGatewaySettings />
       </TabsContent>
+
+      <TabsContent value="whatsapp" className="mt-4"><OtpMessageSettings /></TabsContent>
 
       <TabsContent value="features" className="mt-4">
       {!sectionLoading && !sectionError && (

@@ -15,6 +15,7 @@ Source of truth is code. Product source is `somalia-p2p-marketplace-prd.md`; des
 | `domain/marketplace.md`            | Marketplace terms, listings, orders, payments, packages, moderation, RBAC, audit             |
 | `backend/architecture.md`          | Server functions, Drizzle/Postgres, Supabase storage, validation, errors                     |
 | `backend/staff-identity.md`        | Staff IDs, names, departments, identity display and migration                                |
+| `backend/seller-numbers.md`        | Stable seller numbers, mobile activation and migration 0046 backfill                        |
 | `backend/marketed-by.md`           | Representative codes, web signup attribution, audited corrections and phased rollout         |
 | `backend/marketing-commissions.md` | Sales commission accounting, refunds, own reporting and migrations 0042–0043                 |
 | `backend/marketing-settlements.md` | Monthly statements, independent approval, payout reservation/confirmation and migration 0044 |

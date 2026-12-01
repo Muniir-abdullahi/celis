@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { Webhook } from "standardwebhooks";
 import { z } from "zod";
+import { DEFAULT_OTP_MESSAGE, renderOtpMessage } from "./otp-message";
 
 const payloadSchema = z.object({
   user: z.object({ phone: z.string().regex(/^\+?[1-9]\d{6,14}$/) }),
@@ -91,11 +92,11 @@ export function authorizedDrain(authorization: string | null, secret: string | u
   return supplied.length === expected.length && timingSafeEqual(supplied, expected);
 }
 
-export async function sendOtp(config: DeliveryConfig, payload: OtpPayload, fetcher: typeof fetch = fetch, timeoutMs = 15_000): Promise<void> {
+export async function sendOtp(config: DeliveryConfig, payload: OtpPayload, fetcher: typeof fetch = fetch, timeoutMs = 15_000, template: string = DEFAULT_OTP_MESSAGE): Promise<void> {
   const phone = payload.user.phone.replace(/^\+/, "");
   const response = await fetcher(`${config.baseUrl}/api/sendText`, {
     method: "POST", headers: { "Content-Type": "application/json", "X-Api-Key": config.apiKey },
-    body: JSON.stringify({ session: config.session, chatId: `${phone}@c.us`, text: `Your OTP is ${payload.sms.otp}. Do not share this OTP with anyone! Celis  team will never ask for any code over the phone or email.` }),
+    body: JSON.stringify({ session: config.session, chatId: `${phone}@c.us`, text: renderOtpMessage(template, payload.sms.otp) }),
     signal: AbortSignal.timeout(timeoutMs), redirect: "error",
   });
   if (!response.ok) throw new Error(`provider_http_${response.status}`);

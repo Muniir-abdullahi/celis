@@ -1,5 +1,13 @@
 # Changelog
 
+## [v13.0.0] - 2026-12-01
+
+- Assign missing external seller numbers consistently across mobile role
+  activation and profile provisioning. Migration 0046 backfills missing numbers
+  while preserving existing numbers and excludes buyers/internal staff.
+- Add a confirmed, audited Settings → WhatsApp template editor with an OTP
+  placeholder, validation and preview; delivery workers use the saved message.
+
 ## [v12.1.0] - 2026-12-01
 
 - Generate shorter representative codes with bounded uniqueness retries and

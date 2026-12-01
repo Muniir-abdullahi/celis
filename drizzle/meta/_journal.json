@@ -218,6 +218,13 @@
       "when": 1795942220898,
       "tag": "0045_mobile_registration_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796126400000,
+      "tag": "0046_seller_number_assignment",
+      "breakpoints": true
     }
   ]
 }

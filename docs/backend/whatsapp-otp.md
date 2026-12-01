@@ -6,12 +6,26 @@ sessions. Its HTTPS Send SMS Hook can now call Celis directly, replacing the
 to call `signInWithOtp`, `updateUser({ phone })` and `verifyOtp`; it never sends
 a custom OTP or holds a WAHA credential.
 
-The server-generated WhatsApp message is:
+The default WhatsApp message is:
 
 > Your OTP is {code}. Do not share this OTP with anyone! Celis  team will never ask for any code over the phone or email.
 
-`{code}` is the current Supabase-generated OTP, never a fixed example value.
-Deploy the web backend to activate this template; no mobile rebuild is needed.
+Admins with `settings:manage` can edit it under **Settings → WhatsApp**.
+Templates must contain `{{otp}}` exactly once, have 10–1,000 characters and no
+other brace placeholders. The preview uses an example code. Review/confirmation
+saves `platform_configs.whatsapp_otp_message` and its previous/new values in one
+audited transaction. Provider keys and hook secrets remain environment settings.
+The generic platform-config action cannot bypass this dedicated validation flow.
+
+`{{otp}}` is replaced with the current Supabase-generated OTP, never a fixed
+example value. Workers read the current template before each delivery attempt,
+including retries; missing/invalid stored templates use the default. No new
+config migration or mobile rebuild is needed for message changes. A settings
+query failure follows the existing bounded delivery retry behavior.
+
+Local coverage includes template validation/rendering, WAHA request text and
+signed-hook regressions. Authenticated admin save/RBAC browser acceptance and
+real WhatsApp delivery remain deployment checks; no live OTP was sent by tests.
 
 ## Endpoints
 
@@ -20,7 +34,7 @@ Deploy the web backend to activate this template; no mobile rebuild is needed.
   missing signatures return 401, invalid payloads 400, oversized bodies 413,
   and missing configuration/persistence failures 503 with the Supabase hook
   error shape. It accepts only a phone number and numeric 6–10 digit OTP, and
-  generates the fixed Celis message itself. No mobile bearer-token endpoint or
+  renders the admin-configured Celis message itself. No mobile bearer-token endpoint or
   arbitrary-message endpoint is exposed.
 - `GET /api/internal/auth-deliveries`: retry and cleanup worker, protected by an
   exact `Authorization: Bearer <AUTH_DELIVERY_CRON_SECRET>` token. It fails

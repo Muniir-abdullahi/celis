@@ -16,6 +16,9 @@ This is the compact domain guide for Celis. The full product source is `somalia-
   see inactive rows. Deletion stays blocked while a category has listings or
   child categories.
 - **Seller:** User who creates listings and may buy seller packages.
+  External sellers have a stable unique seller number, independent of sign-in
+  provider; migration 0046 repairs missing numbers and covers mobile activation.
+  See [seller numbers](../backend/seller-numbers.md).
 - **Sales representative:** Internal staff member with a unique acquisition code.
 - **Customer attribution:** Customer-to-representative relationship, or explicit
   organic registration. See [Marketed By](../backend/marketed-by.md).

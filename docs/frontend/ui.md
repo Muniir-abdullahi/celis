@@ -25,6 +25,10 @@ tables, and the design-system pointer.
 
 ## Routing & Pages
 
+Settings includes a lazy-loaded WhatsApp tab for editing the sign-in message,
+with the required `{{otp}}` placeholder, example preview, reload/default controls
+and confirmed save. Server-side `settings:manage` and an atomic audit apply.
+
 The staff sidebar groups permitted marketing pages into one Marketing entry,
 active throughout the marketing workspace. Section links appear inside that
 workspace and use the longest matching path boundary, including detail pages.

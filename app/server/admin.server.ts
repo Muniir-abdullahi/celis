@@ -1930,6 +1930,10 @@ export async function updatePlatformConfig(
 ) {
   await requirePermission("settings:manage");
 
+  if (key === "whatsapp_otp_message") {
+    throw new Error("Use WhatsApp message settings to review and save this template.");
+  }
+
   const existing = await db
     .select({ value: platformConfigs.value, description: platformConfigs.description })
     .from(platformConfigs)

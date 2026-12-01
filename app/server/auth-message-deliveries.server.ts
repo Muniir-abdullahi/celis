@@ -2,6 +2,7 @@ import { and, or, eq, lt, lte, gt, inArray, isNotNull, sql } from "drizzle-orm";
 import { db } from "~/db";
 import { authMessageDeliveries as deliveries } from "~/db/schema";
 import { decryptOtp, deliveryConfig, sendOtp } from "~/lib/whatsapp-otp";
+import { readOtpMessage } from "./otp-message.server";
 
 export async function enqueueAuthMessage(id: string, payload: string, expiresAt: Date) {
   // The unique webhook ID makes concurrent/replayed hook requests idempotent.
@@ -34,12 +35,13 @@ export async function processAuthMessage(id?: string): Promise<boolean> {
   if (!job || !job.payload) return false;
   const fence = and(eq(deliveries.id, job.id), eq(deliveries.status, "sending"), eq(deliveries.attempts, job.attempts));
   try {
+    const template = await readOtpMessage();
     const remaining = job.expiresAt.getTime() - Date.now();
     if (remaining <= 0) {
       await db.update(deliveries).set({ status: "expired", payload: null, leaseUntil: null, updatedAt: new Date() }).where(fence);
       return true;
     }
-    await sendOtp(config, decryptOtp(job.payload, config.encryptionKey, job.id), fetch, Math.min(15_000, remaining));
+    await sendOtp(config, decryptOtp(job.payload, config.encryptionKey, job.id), fetch, Math.min(15_000, remaining), template);
     await db.update(deliveries).set({ status: "sent", payload: null, leaseUntil: null, lastError: null, updatedAt: new Date() }).where(fence);
   } catch (error) {
     // Never log provider bodies, transport errors, payloads, phone numbers or OTPs.
