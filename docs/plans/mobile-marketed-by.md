@@ -1,14 +1,16 @@
 # Mobile Marketed By implementation plan
 
-Status: In progress — read API and verified registration attribution implemented
+Status: Registration and representative screens implemented; device/release acceptance pending
 Date: 2026-11-28
-Updated: 2026-11-29
+Updated: 2026-12-01
 
 Progress and the API contract are recorded in
 [Mobile representative API](../backend/mobile-marketing-api.md). The endpoint and
 mobile marketing adapter remain read-only. The separate registration write API
 and completion screen are implemented; see [registration contract](../backend/mobile-registration.md).
-Representative screens and physical-device acceptance remain pending.
+Representative navigation, dashboard and customer/commission/history screens are implemented.
+Statement/payout screens and owned inbox routing are implemented.
+Physical-device, deployed reconciliation and release acceptance remain pending.
 
 ## Objective and scope
 
@@ -89,16 +91,16 @@ not silently reassign the account.
 
 ## Phase 4 Build the representative dashboard
 
-- [ ] Add representative navigation without exposing administrative controls or
+- [x] Add representative navigation without exposing administrative controls or
   disrupting buyer/seller navigation.
-- [ ] Show representative code, attributed-customer metrics and the minimal
+- [x] Show representative code, attributed-customer metrics and the minimal
   permitted customer list.
 - [ ] Show earnings, reversals, prepared statements, approved unpaid amounts,
   payouts in progress and confirmed payouts using authoritative server values.
 - [ ] Label net commission before payouts separately from amounts still payable.
-- [ ] Add date filters and pagination with the API's documented period semantics.
-- [ ] Add loading, empty, error, offline and retry states.
-- [ ] Handle unlinked staff accounts and inactive representatives. Inactive
+- [x] Add date filters and pagination with the API's documented period semantics.
+- [x] Add loading, empty, error, offline and retry states.
+- [x] Handle unlinked staff accounts and inactive representatives. Inactive
   representatives retain permitted history but stop qualifying for new earnings.
 
 Acceptance: dashboard figures reconcile with the web backend and a representative
@@ -106,17 +108,17 @@ can view only their own performance and financial history.
 
 ## Phase 5 Add statements and notifications
 
-- [ ] Add monthly statement list and paginated event details.
-- [ ] Show month, revision, status, original events, adjustments, net amount and
+- [x] Add monthly statement list and paginated event details.
+- [x] Show month, revision, status, original events, adjustments, net amount and
   confirmed payout evidence. Preserve superseded revisions in history.
-- [ ] Display prepared, approved, processing, paid and superseded states clearly.
+- [x] Display prepared, approved, processing, paid and superseded states clearly.
   Processing must never appear as paid.
-- [ ] Explain that unpaid and negative balances carry forward; preserve the
+- [x] Explain that unpaid and negative balances carry forward; preserve the
   backend's Africa/Mogadishu calendar and statement as-of timestamps.
-- [ ] Surface existing statement-ready and payout-recorded in-app notifications.
-- [ ] Open the corresponding authorized mobile statement from a notification.
+- [x] Surface existing statement-ready and payout-recorded in-app notifications.
+- [x] Open the corresponding authorized mobile statement from a notification.
   Map web notification links to mobile destinations safely and recheck ownership.
-- [ ] Treat push delivery as separate scope: the current settlement workflow
+- [x] Treat push delivery as separate scope: the current settlement workflow
   creates in-app notifications, not automatic push messages.
 
 Acceptance: statement and payout history match the web records, and notification

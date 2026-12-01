@@ -1,5 +1,17 @@
 # Changelog
 
+## [v12.0.3] - 2026-12-01
+
+- Record mobile statement/revision pages, confirmed payout history and owned
+  statement-notification routing in the API contract and rollout plan.
+  Physical-device, deployed reconciliation and release acceptance remain open.
+
+## [v12.0.2] - 2026-12-01
+
+- Update the mobile rollout plan and API documentation for the implemented
+  representative dashboard and own customer/commission/history screens.
+  Statement/payout screens, notification routing and device acceptance remain open.
+
 ## [v12.0.1] - 2026-11-29
 
 - Update the WhatsApp OTP message with the requested English security wording,

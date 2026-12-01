@@ -2,7 +2,8 @@
 
 Status: own-read foundation implemented. Separate verified registration attribution
 is implemented in [mobile registration](mobile-registration.md); representative
-dashboard/statement screens remain pending.
+dashboard, customer, commission and statement screens and owned inbox links are
+implemented. Device/deployed acceptance remains pending.
 Date: 2026-11-29
 
 This extends [Marketed By](marketed-by.md), [commission accounting](marketing-commissions.md)
@@ -23,11 +24,12 @@ Existing auth metadata/profile mapping collapses staff roles to buyer/seller.
 It must not be used to authorize representative reads.
 
 The API profile view supplies the authenticated representative capability.
-The planned screens are a representative dashboard, paginated customer/commission
-lists, monthly statement list and detail. Add representative navigation based on
-that verified capability; keep buyer/seller behavior intact. Statement-ready and
-payout-recorded notification types already exist server-side. Their current web
-links must be mapped to authorized mobile destinations when screens are added.
+The mobile representative dashboard, paginated customer/commission lists and
+commission event history use that verified capability, with uncached account-scoped
+requests, response validation and cancellation on blur. Monthly statement lists,
+detail and confirmed payout history are implemented. Statement-ready and payout-recorded
+notifications map metadata.settlementId to fixed authorized mobile routes, never raw
+web URLs; invalid IDs fall back to My statements. Buyer/seller navigation is preserved.
 
 ## HTTP boundary
 
@@ -92,7 +94,8 @@ does not cache data, sends no target identity, supports cancellation/20-second
 timeouts and discards in-flight responses after sign-out/account switching.
 It distinguishes an undeployed endpoint (404) and sanitizes error messages.
 Response-envelope checks do not replace server authorization or device acceptance.
-The adapter is not yet connected to screens or auth navigation.
+The profile, customer, commission and event-history views are connected to mobile
+screens. Profile navigation uses the verified capability; direct links recheck it.
 
 ## Verified registration completion
 
